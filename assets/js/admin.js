@@ -5081,12 +5081,12 @@ function renderCourseCapacityCards(courses, enrollments) {
     }).join('');
 
     let statusPillClass = 'safe';
-    let statusPillText = `${pct}% เต็มแล้ว`;
+    let statusPillText = `จองแล้ว ${pct}%`;
     let fillClass = 'safe';
 
     if (eff.onlineOnly) {
       statusPillClass = 'warning';
-      statusPillText = '💻 ออนไซต์เต็ม • รับเฉพาะออนไลน์';
+      statusPillText = '💻 รับเฉพาะออนไลน์';
       fillClass = 'full';
     } else if (isFull || remaining <= 0) {
       statusPillClass = 'full';
@@ -5094,7 +5094,7 @@ function renderCourseCapacityCards(courses, enrollments) {
       fillClass = 'full';
     } else if (pct >= 75 || remaining <= 3) {
       statusPillClass = 'warning';
-      statusPillText = `🔥 ใกล้เต็ม (${pct}%)`;
+      statusPillText = pct >= 75 ? `🔥 ใกล้เต็ม (${pct}%)` : `🔥 เหลือ ${remaining} ที่`;
       fillClass = 'warning';
     }
 

@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="assets/css/style.css?v=20261212-pay">
   <link rel="stylesheet" href="assets/css/admin-stats.css?v=20261117-nav">
-  <link rel="stylesheet" href="assets/css/admin-payments.css?v=20261212-pay">
-  <link rel="stylesheet" href="assets/css/admin-look.css?v=20261212-adm">
+  <link rel="stylesheet" href="assets/css/admin-payments.css?v=20261212-pay2">
+  <link rel="stylesheet" href="assets/css/admin-look.css?v=20261212-adm3">
 </head>
 <body class="page-admin-body">
 
@@ -80,10 +80,7 @@
         <button type="button" class="admin-nav-item" onclick="switchAdminTab('schedule', this)" id="navTabSchedule">
           <i class="fa-solid fa-calendar-days" style="color: #7c3aed;"></i> 1.2 ตารางเรียน (วิชา / ติวเตอร์ / ห้อง)
         </button>
-        <button type="button" class="admin-nav-item" onclick="switchAdminTab('people', this)" id="navTabPeople">
-          <i class="fa-solid fa-id-card-clip" style="color: #0891b2;"></i> 1.3 นักเรียน &amp; บัญชีติวเตอร์ (เช็คชื่อ/ประเมิน)
-        </button>
-        <button type="button" class="admin-nav-item" onclick="switchAdminTab('enrollments', this)" id="navTabEnrollments">
+       <button type="button" class="admin-nav-item" onclick="switchAdminTab('enrollments', this)" id="navTabEnrollments">
           <i class="fa-solid fa-users-rectangle"></i> 2. รายชื่อผู้สมัครเรียน
           <span class="badge" id="navEnrollCountBadge" style="margin-left: auto; font-size: 0.72rem; background: #2563eb; color: #fff; border-radius: 99px; padding: 2px 7px; font-weight: 700;">0</span>
         </button>
@@ -128,27 +125,22 @@
       <section id="tab-courses" class="admin-tab-pane active">
         <div class="admin-pane-header">
           <div>
-            <h2><i class="fa-solid fa-graduation-cap" style="color: var(--color-navy);"></i> จัดการคอร์สเรียน (Courses Management)</h2>
+            <h2><i class="fa-solid fa-graduation-cap" style="color: var(--color-navy);"></i> คอร์สเรียน</h2>
             <p>เพิ่มคอร์สใหม่ แก้ไขรูปภาพปก/โปสเตอร์ ราคา รายละเอียด และตารางเรียน</p>
           </div>
           <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
             <button type="button" class="btn-secondary" onclick="openCategoriesModal()">
               <i class="fa-solid fa-tags"></i> จัดการระดับชั้นเรียน
             </button>
-            <button type="button" class="btn-secondary" onclick="switchAdminTab('bundles', document.getElementById('navTabBundles'))" style="background: #fff1f2; border-color: #f43f5e; color: #e11d48; font-weight: 700;">
-              <i class="fa-solid fa-boxes-stacked"></i> จัดการแพ็คเกจคอร์สโปรโมชั่น
+            <button type="button" class="btn-secondary" onclick="switchAdminTab('bundles', document.getElementById('navTabBundles'))">
+              <i class="fa-solid fa-boxes-stacked"></i> แพ็คคอร์สเรียน
             </button>
             <button type="button" class="btn-primary" onclick="openAddCourseModal()">
               <i class="fa-solid fa-plus"></i> เพิ่มคอร์สเรียนใหม่
             </button>
           </div>
         <!-- Course Order Instruction Pill -->
-        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-md); padding: 12px 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; color: #166534; font-size: 0.9rem;">
-          <i class="fa-solid fa-arrow-down-up-across-line" style="font-size: 1.25rem; color: #16a34a;"></i>
-          <div>
-            <strong>เลือกลำดับคอร์สเรียนแนะนำ:</strong> คุณสามารถกดปุ่ม <span style="background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 4px; font-weight: 700;">▲ เลื่อนขึ้น</span> หรือ <span style="background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 4px; font-weight: 700;">▼ เลื่อนลง</span> ในตาราง เพื่อเลือกลำดับก่อน–หลังของคอร์สเรียนที่จะแสดงใน <b>"คอร์สเรียนแนะนำ"</b> บนหน้าแรกและหน้ารวมคอร์สได้ทันที!
-          </div>
-        </div>
+        <details class="adm-tip"><summary><i class="fa-solid fa-circle-info"></i> วิธีเรียงลำดับคอร์สแนะนำ</summary><div class="adm-tip-body"><strong>เลือกลำดับคอร์สเรียนแนะนำ:</strong> คุณสามารถกดปุ่ม <span style="background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 4px; font-weight: 700;">▲ เลื่อนขึ้น</span> หรือ <span style="background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 4px; font-weight: 700;">▼ เลื่อนลง</span> ในตาราง เพื่อเลือกลำดับก่อน–หลังของคอร์สเรียนที่จะแสดงใน <b>"คอร์สเรียนแนะนำ"</b> บนหน้าแรกและหน้ารวมคอร์สได้ทันที!</div></details>
 
         <div class="admin-table-card">
           <table class="admin-data-table admin-courses-table">
@@ -173,7 +165,7 @@
         <!-- Privilege Banner Editor (Item 3: Editable from Admin) -->
         <div class="admin-editor-card" style="margin-top: 24px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
-            <h3 class="editor-section-title" style="margin: 0;"><i class="fa-solid fa-tags" style="color: var(--color-gold);"></i> ข้อความแถบสิทธิพิเศษหน้าแรก (Privilege Banner)</h3>
+            <h3 class="editor-section-title" style="margin: 0;"><i class="fa-solid fa-tags" style="color: var(--color-gold);"></i> ข้อความแถบสิทธิพิเศษหน้าแรก</h3>
             <button type="button" class="btn-primary" style="padding: 7px 18px; font-size: 0.85rem;" onclick="savePrivilegeForm()">
               <i class="fa-solid fa-floppy-disk"></i> บันทึกสิทธิพิเศษ
             </button>
@@ -195,26 +187,21 @@
       <section id="tab-bundles" class="admin-tab-pane">
         <div class="admin-pane-header">
           <div>
-            <h2><i class="fa-solid fa-boxes-stacked" style="color: #e11d48;"></i> จัดการแพ็คเกจคอร์สเรียนโปรโมชั่น (Course Bundles Management)</h2>
+            <h2><i class="fa-solid fa-boxes-stacked" style="color: #e11d48;"></i> แพ็คคอร์สเรียน</h2>
             <p>ดึงคอร์สเรียนทั้งหมดมาจัดโปรโมชั่นรวมแพ็คคู่หรือมากกว่า กำหนดราคาพิเศษ คำนวณส่วนลดอัตโนมัติ และแสดงผล 3D Stack บนหน้าเว็บ</p>
           </div>
           <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
             <button type="button" class="btn-secondary" onclick="switchAdminTab('courses', document.querySelector('.admin-nav-item[onclick*=\'courses\']'))">
-              <i class="fa-solid fa-graduation-cap"></i> กลับไปจัดการคอร์สเดี่ยว
+              <i class="fa-solid fa-graduation-cap"></i> ไปที่คอร์สเรียน
             </button>
             <button type="button" class="btn-primary" onclick="openAddBundleModal()" style="background: linear-gradient(135deg, #e11d48, #be123c);">
-              <i class="fa-solid fa-plus"></i> สร้างแพ็คเกจโปรโมชั่นใหม่
+              <i class="fa-solid fa-plus"></i> สร้างแพ็คคอร์สใหม่
             </button>
           </div>
         </div>
 
         <!-- Info Card -->
-        <div style="background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: var(--radius-md); padding: 14px 20px; margin-bottom: 22px; display: flex; align-items: center; gap: 14px; color: #9f1239; font-size: 0.88rem;">
-          <i class="fa-solid fa-circle-info" style="font-size: 1.35rem; color: #e11d48; flex-shrink: 0;"></i>
-          <div>
-            <strong>วิธีทำงานของระบบแพ็คเกจ:</strong> เมื่อนักเรียนกดสมัครแพ็คเกจเรียน ข้อมูลการสมัครจะถูกบันทึกและส่งต่อไปยัง <u>ทุกคอร์สเรียนที่อยู่ในแพ็คเกจนั้นทันที</u> (อัปเดตจำนวนที่นั่งและรายชื่อนักเรียนในทุกคอร์สให้อัตโนมัติ)
-          </div>
-        </div>
+        <details class="adm-tip"><summary><i class="fa-solid fa-circle-info"></i> แพ็คคอร์สทำงานอย่างไร</summary><div class="adm-tip-body"><strong>วิธีทำงานของระบบแพ็คเกจ:</strong> เมื่อนักเรียนกดสมัครแพ็คเกจเรียน ข้อมูลการสมัครจะถูกบันทึกและส่งต่อไปยัง <u>ทุกคอร์สเรียนที่อยู่ในแพ็คเกจนั้นทันที</u> (อัปเดตจำนวนที่นั่งและรายชื่อนักเรียนในทุกคอร์สให้อัตโนมัติ)</div></details>
 
         <!-- Bundles Grid / Container -->
         <div id="adminBundlesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px; margin-bottom: 30px;">
@@ -240,7 +227,7 @@
       <section id="tab-enrollments" class="admin-tab-pane">
 <div class="admin-pane-header">
           <div>
-            <h2><i class="fa-solid fa-users-rectangle" style="color: var(--color-navy);"></i> ระบบสถิติ &amp; บริหารการรับสมัครเรียน (Enrollment &amp; Live Seat Analytics)</h2>
+            <h2><i class="fa-solid fa-users-rectangle" style="color: var(--color-navy);"></i> ผู้สมัครเรียน</h2>
             <p>รายงานสถิติผู้สมัครแบบเรียลไทม์ ตรวจสอบและตั้งค่าโควตาความจุที่นั่งรายคอร์ส และจัดการรายชื่อนักเรียนทั้งหมด</p>
           </div>
           <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
@@ -256,13 +243,13 @@
         <!-- Sub-Tab Navigation Bar -->
         <div class="admin-enroll-subtabs">
           <button type="button" class="admin-subtab-btn active" id="btnEnrollSubtabStats" onclick="switchEnrollSubtab('stats')">
-            <i class="fa-solid fa-chart-pie"></i> 1. สรุปสถิติ &amp; ความจุที่นั่ง (แยกคอร์ส &amp; สรุปรวม)
+            <i class="fa-solid fa-chart-pie"></i> สรุปที่นั่ง
           </button>
           <button type="button" class="admin-subtab-btn" id="btnEnrollSubtabRoster" onclick="switchEnrollSubtab('roster')">
-            <i class="fa-solid fa-users"></i> 2. รายชื่อนักเรียน (แยกตามคอร์ส &amp; รวมทั้งหมด)
+            <i class="fa-solid fa-users"></i> รายชื่อนักเรียน
           </button>
           <button type="button" class="admin-subtab-btn" id="btnEnrollSubtabConfig" onclick="goToHomePopupConfigTab()" style="color: #2563eb;">
-            <i class="fa-solid fa-pen-to-square"></i> 3. ตั้งค่าข้อความหน้าสมัครเรียน <small style="background:#dbeafe; color:#1e40af; padding:2px 6px; border-radius:4px; font-size:0.7rem; font-weight:700;">ย้ายไปเมนูแคมเปญ ↗</small>
+            <i class="fa-solid fa-pen-to-square"></i> ข้อความหน้าสมัคร <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.72rem;"></i>
           </button>
         </div>
 
@@ -277,7 +264,7 @@
               </div>
               <div>
                 <div class="enroll-stat-val" id="statTotalStudents">0</div>
-                <div class="enroll-stat-label">ผู้สมัครเรียนทั้งหมด (คน)</div>
+                <div class="enroll-stat-label">ผู้สมัครทั้งหมด</div>
               </div>
             </div>
             <div class="enroll-stat-card">
@@ -286,7 +273,7 @@
               </div>
               <div>
                 <div class="enroll-stat-val" id="statOnsiteStudents">0</div>
-                <div class="enroll-stat-label">เรียนสด Onsite ที่สถาบัน</div>
+                <div class="enroll-stat-label">เรียนที่สถาบัน</div>
               </div>
             </div>
             <div class="enroll-stat-card">
@@ -295,7 +282,7 @@
               </div>
               <div>
                 <div class="enroll-stat-val" id="statOnlineStudents">0</div>
-                <div class="enroll-stat-label">เรียนสด Online (Zoom)</div>
+                <div class="enroll-stat-label">เรียนออนไลน์</div>
               </div>
             </div>
             <div class="enroll-stat-card">
@@ -304,7 +291,7 @@
               </div>
               <div>
                 <div class="enroll-stat-val" id="statPendingStudents">0</div>
-                <div class="enroll-stat-label">รอตรวจสอบ / รอชำระ</div>
+                <div class="enroll-stat-label">รอตรวจ / รอชำระ</div>
               </div>
             </div>
           </div>
@@ -314,7 +301,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
               <div>
                 <h3 style="margin: 0; font-size: 1.15rem; color: var(--color-navy); font-weight: 800;">
-                  <i class="fa-solid fa-chair" style="color: var(--color-blue-brand);"></i> สถิติความจุที่นั่ง &amp; ยอดรับสมัครแยกตามคอร์สเรียน (Real-time Seat Quotas)
+                  <i class="fa-solid fa-chair" style="color: var(--color-blue-brand);"></i> ที่นั่งแยกตามคอร์ส
                 </h3>
                 <small style="color: var(--text-muted);">ระบบคำนวณและอัปเดตแบบเรียลไทม์ หากที่นั่งเต็มแล้วระบบจะปิดรับสมัครคอร์สนั้นอัตโนมัติ</small>
               </div>
@@ -337,7 +324,7 @@
           <!-- Quick Course Filter Pills (ปุ่มเลือกดูแยกคอร์ส หรือ รวมทั้งหมด) -->
           <div style="margin-bottom: 14px;">
             <label style="font-size: 0.82rem; font-weight: 800; color: var(--color-navy); margin-bottom: 8px; display: block;">
-              <i class="fa-solid fa-layer-group" style="color: var(--color-blue-brand);"></i> เลือกดูรายชื่อนักเรียน: (คลิกสลับดูเฉพาะคอร์ส หรือ สรุปรวมทั้งหมด)
+              <i class="fa-solid fa-layer-group" style="color: var(--color-blue-brand);"></i> เลือกดูรายชื่อ (เฉพาะคอร์ส หรือรวมทั้งหมด)
             </label>
             <div id="adminQuickCoursePills" class="admin-quick-course-pills">
               <!-- Dynamically populated via JS -->
@@ -444,7 +431,7 @@
       <section id="tab-analytics" class="admin-tab-pane">
         <div class="admin-pane-header">
           <div>
-            <h2><i class="fa-solid fa-chart-column" style="color: #2a78d6;"></i> สรุปสถิติการสมัครเรียน &amp; รายได้ (Analytics)</h2>
+            <h2><i class="fa-solid fa-chart-column" style="color: #2a78d6;"></i> สถิติการสมัคร &amp; รายได้</h2>
             <p>ภาพรวมยอดสมัคร คอร์สยอดนิยม แนวโน้มตามเวลา กลุ่มนักเรียน และรายได้แยกตามคอร์ส</p>
           </div>
           <button type="button" class="btn-secondary" onclick="loadAdminAnalytics()" style="padding: 8px 14px; font-size: 0.85rem;">
@@ -574,7 +561,7 @@
         <div class="admin-pane-header">
           <div>
             <h2><i class="fa-solid fa-wallet" style="color: #e11d48;"></i> แจ้งชำระเงิน</h2>
-            <p>ตรวจสลิปที่ผู้ปกครองส่งจากหน้า <a href="payment.html" target="_blank" rel="noopener" style="font-weight: 700;">แจ้งชำระเงิน <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i></a> แล้วกดยืนยัน / ไม่ผ่าน · ตั้งค่าบัญชี QR รายการคอร์ส งวด และช่องบังคับกรอกได้ที่แท็บ "ตั้งค่า"</p>
+            <p>ตรวจสลิปที่ผู้ปกครองส่งจากหน้า <a href="payment.html" target="_blank" rel="noopener" style="font-weight: 700;">แจ้งชำระเงิน <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i></a> แล้วกดยืนยันหรือไม่ผ่าน · บัญชี QR และตัวเลือกในฟอร์ม แก้ได้ที่แท็บ "ตั้งค่า"</p>
           </div>
           <div class="pa-head-btns">
             <button type="button" class="btn-secondary" onclick="loadAdminPayments(true)"><i class="fa-solid fa-rotate"></i> โหลดใหม่</button>
@@ -588,7 +575,7 @@
       <section id="tab-home" class="admin-tab-pane">
         <div class="admin-pane-header">
           <div>
-            <h2><i class="fa-solid fa-house" style="color: var(--color-navy);"></i> จัดการหน้าแรก &amp; จุดเด่น (Home Page &amp; Why Us)</h2>
+            <h2><i class="fa-solid fa-house" style="color: var(--color-navy);"></i> หน้าแรก &amp; แคมเปญ</h2>
             <p>ปรับแก้คำพูด/ข้อความบนหน้าแรก กำหนดตำแหน่งติวเตอร์ และจัดการการ์ดจุดเด่น ทำไมต้องเลือก The NEW GEN</p>
           </div>
           <button type="button" class="btn-primary" onclick="saveHomeSettingsForm()">
@@ -599,13 +586,13 @@
         <!-- Sub-Tabs Navigation for Home -->
         <div class="admin-enroll-subtabs" style="margin-bottom: 22px;">
           <button type="button" class="admin-subtab-btn active" id="btnHomeSubtabGeneral" onclick="switchHomeSubtab('general')">
-            <i class="fa-solid fa-house"></i> 1. ข้อความหน้าแรก &amp; ตำแหน่งติวเตอร์
+            <i class="fa-solid fa-house"></i> ข้อความ &amp; ติวเตอร์หน้าแรก
           </button>
           <button type="button" class="admin-subtab-btn" id="btnHomeSubtabWhyUs" onclick="switchHomeSubtab('whyus')">
-            <i class="fa-solid fa-star" style="color: var(--color-gold);"></i> 2. จุดเด่น ทำไมต้องเลือก The NEW GEN
+            <i class="fa-solid fa-star" style="color: var(--color-gold);"></i> จุดเด่น (ทำไมต้องเลือกเรา)
           </button>
           <button type="button" class="admin-subtab-btn" id="btnHomeSubtabPopup" onclick="switchHomeSubtab('popup')">
-            <i class="fa-solid fa-bullhorn" style="color: #ef4444;"></i> 3. Pop-up แคมเปญ &amp; ฟอร์มรับสมัครเรียน
+            <i class="fa-solid fa-bullhorn" style="color: #ef4444;"></i> Pop-up แคมเปญ &amp; ฟอร์มสมัคร
           </button>
         </div>
 
@@ -615,7 +602,7 @@
         <!-- Section 1: Hero Tutor Placement -->
         <div class="admin-editor-card" style="margin-bottom: 24px;">
           <h3 class="editor-section-title">
-            <i class="fa-solid fa-people-group" style="color: var(--color-red-brand);"></i> กำหนดตำแหน่งติวเตอร์ประจำสถาบันบนหน้าแรก (Hero 3 Tutors Showcase)
+            <i class="fa-solid fa-people-group" style="color: var(--color-red-brand);"></i> กำหนดตำแหน่งติวเตอร์ประจำสถาบันบนหน้าแรก
           </h3>
           <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
             เลือกติวเตอร์ที่ต้องการให้ยืนในแต่ละตำแหน่งบนหน้าแรก โดยตำแหน่งตรงกลางจะยืนเด่นเป็นพิเศษ (Featured):
@@ -637,7 +624,7 @@
             <!-- Center Tutor (Featured) -->
             <div style="background: #fff7ed; border: 2px solid #f97316; border-radius: var(--radius-md); padding: 16px; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.1);">
               <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
-                <span class="badge" style="background: #ffedd5; color: #c2410c; font-weight: 800;">⭐ ตำแหน่งที่ 2 (ตรงกลาง - เด่นพิเศษ)</span>
+                <span class="badge" style="background: #ffedd5; color: #c2410c; font-weight: 800;">⭐ ตำแหน่งที่ 2 (ตรงกลาง)</span>
               </div>
               <label style="font-size: 0.88rem; font-weight: 700; color: #9a3412; margin-bottom: 6px; display: block;">เลือกติวเตอร์ยืนกลาง *</label>
               <select id="homeTutorCenter" onchange="updateHeroTutorPreview('center', this.value)" style="width: 100%; padding: 10px; border-radius: 8px; border: 1.5px solid #f97316; font-size: 0.95rem; font-weight: 700; background: #fff;">
@@ -660,7 +647,7 @@
           </div>
 
           <div class="form-group-luxury" style="margin-bottom: 0;">
-            <label>ป้ายหัวข้อกล่องติวเตอร์ประจำสถาบัน (Tutors Header Pill)</label>
+            <label>ป้ายหัวข้อกล่องติวเตอร์ประจำสถาบัน</label>
             <input type="text" id="homeTutorsHeaderPill" placeholder="เช่น ทีมติวเตอร์ The NEW GEN ประจำสถาบัน">
           </div>
         </div>
@@ -668,28 +655,28 @@
         <!-- Section 2: Home Page Texts -->
         <div class="admin-editor-card">
           <h3 class="editor-section-title">
-            <i class="fa-solid fa-pen-nib" style="color: var(--color-cyan);"></i> ปรับแก้คำพูด & ข้อความในหน้าแรก (Hero Section Texts)
+            <i class="fa-solid fa-pen-nib" style="color: var(--color-cyan);"></i> ปรับแก้คำพูด & ข้อความในหน้าแรก
           </h3>
           
           <div class="form-row-2col">
             <div class="form-group-luxury">
-              <label>ป้ายหัวข้อบนสุด (Hero Badge) *</label>
+              <label>ป้ายหัวข้อบนสุด *</label>
               <input type="text" id="homeHeroBadge" placeholder="เช่น สถาบันกวดวิชาของเด็ก GEN Z ยุคใหม่ 🚀">
             </div>
             <div class="form-group-luxury">
-              <label>สโลแกน / หัวข้อย่อย (Hero Subtitle) *</label>
+              <label>สโลแกน / หัวข้อย่อย *</label>
               <input type="text" id="homeHeroSubtitle" placeholder="เช่น เรียนสนุก ครบทุกเนื้อหา จบที่ The NEW GEN">
             </div>
           </div>
 
           <div class="form-group-luxury">
-            <label>ข้อความบรรยายแนะนำสถาบัน (Hero Lead Text) *</label>
+            <label>ข้อความบรรยายแนะนำสถาบัน *</label>
             <textarea id="homeHeroLeadText" rows="4" placeholder="เปิดสอนระดับชั้น ป.4 – ม.6 เน้นการเรียนการสอนแบบกลุ่มเล็ก..."></textarea>
           </div>
 
           <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 16px; border-radius: var(--radius-md); margin-top: 16px;">
             <label style="color: #166534; font-weight: 800; font-size: 0.95rem; margin-bottom: 8px; display: block;">
-              <i class="fa-solid fa-circle-check"></i> จุดเด่น 3 ข้อ ใต้ปุ่ม (Trust Badges)
+              <i class="fa-solid fa-circle-check"></i> จุดเด่น 3 ข้อ ใต้ปุ่ม
             </label>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;">
               <input type="text" id="homeTrustBadge1" placeholder="เช่น 100% ทีมติวเตอร์ The NEW GEN">
@@ -716,16 +703,16 @@
           </div>
           <div class="form-row-2col">
             <div class="form-group-luxury">
-              <label>ป้ายหัวข้อภาษาอังกฤษ (Subtitle Tag)</label>
+              <label>ป้ายหัวข้อภาษาอังกฤษ</label>
               <input type="text" id="homeCoursesBadge" placeholder="เช่น POPULAR ONSITE &amp; ONLINE COURSES">
             </div>
             <div class="form-group-luxury">
-              <label>ข้อความเน้นสี (Highlight Text)</label>
+              <label>ข้อความเน้นสี</label>
               <input type="text" id="homeCoursesHighlight" placeholder="เช่น เปิดเทอม 2/69 หรือ ตะลุยโจทย์เข้มข้น">
             </div>
           </div>
           <div class="form-group-luxury" style="margin-bottom: 0;">
-            <label>หัวข้อหลักภาษาไทย (Main Title)</label>
+            <label>หัวข้อหลักภาษาไทย</label>
             <input type="text" id="homeCoursesTitle" placeholder="เช่น คอร์สเรียน Onsite &amp; Online แนะนำ">
           </div>
 
@@ -809,7 +796,7 @@
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
             <div>
               <h3 style="margin: 0; color: var(--color-navy); font-weight: 800;">
-                <i class="fa-solid fa-star" style="color: var(--color-gold);"></i> จุดเด่น "ทำไมต้องเลือก The NEW GEN" (Why Choose Us)
+                <i class="fa-solid fa-star" style="color: var(--color-gold);"></i> จุดเด่น "ทำไมต้องเลือก The NEW GEN"
               </h3>
               <small style="color: var(--text-muted);">แก้ไขข้อความหัวข้อ คำบรรยาย และการ์ดจุดเด่น 4 กล่องบนหน้าแรก</small>
             </div>
@@ -819,11 +806,11 @@
           </div>
           <div class="form-row-2col">
             <div class="form-group-luxury">
-              <label>ป้ายหัวข้อภาษาอังกฤษ (Subtitle Tag)</label>
+              <label>ป้ายหัวข้อภาษาอังกฤษ</label>
               <input type="text" id="whySubtitleInput" placeholder="WHY CHOOSE US">
             </div>
             <div class="form-group-luxury">
-              <label>หัวข้อหลักภาษาไทย (Main Title)</label>
+              <label>หัวข้อหลักภาษาไทย</label>
               <input type="text" id="whyTitleInput" placeholder="ทำไมต้องเลือก The NEW GEN">
             </div>
           </div>
@@ -849,10 +836,10 @@
           <!-- Inner Subtabs to switch between Campaign Pop-up and Enrollment Form Texts -->
           <div class="admin-enroll-subtabs" style="margin-bottom: 22px;">
             <button type="button" class="admin-subtab-btn active" id="btnCampaignInnerPopup" onclick="switchCampaignInnerTab('popup')">
-              <i class="fa-solid fa-bullhorn" style="color: #ef4444;"></i> 1. ตั้งค่า Pop-up แคมเปญ (ติวฟรี &amp; ประกาศสำคัญ)
+              <i class="fa-solid fa-bullhorn" style="color: #ef4444;"></i> Pop-up แคมเปญ
             </button>
             <button type="button" class="admin-subtab-btn" id="btnCampaignInnerForm" onclick="switchCampaignInnerTab('form')">
-              <i class="fa-solid fa-pen-to-square" style="color: #2563eb;"></i> 2. ปรับแต่งข้อความ &amp; คำถามในแบบฟอร์มสมัครเรียน
+              <i class="fa-solid fa-pen-to-square" style="color: #2563eb;"></i> ข้อความ &amp; คำถามในฟอร์มสมัคร
             </button>
           </div>
 
@@ -889,7 +876,7 @@
               </div>
               <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; margin: 0; font-weight: 700; color: var(--color-navy); font-size: 0.95rem; background: #ffffff; padding: 8px 16px; border-radius: 99px; border: 1.5px solid #e2e8f0;">
                 <input type="checkbox" id="popupCampaignEnabled" checked onchange="togglePopupCampaignEnabledStatus(this.checked)" style="accent-color: #16a34a; width: 18px; height: 18px; cursor: pointer;">
-                <span id="popupCampaignEnabledLabel" style="color: #16a34a; font-weight: 800;">เปิดแสดง Pop-up (Active)</span>
+                <span id="popupCampaignEnabledLabel" style="color: #16a34a; font-weight: 800;">เปิดแสดง Pop-up</span>
               </label>
             </div>
 
@@ -917,7 +904,7 @@
 
             <div class="form-row-2col">
               <div class="form-group-luxury">
-                <label>ป้ายข้อความเด่น (Badge Tag) *</label>
+                <label>ป้ายข้อความเด่น *</label>
                 <input type="text" id="popupCampaignBadge" placeholder="เช่น 🔥 โครงการติวฟรี โควตาจำกัด 30 ที่นั่ง">
               </div>
               <div class="form-group-luxury">
@@ -928,12 +915,12 @@
             </div>
 
             <div class="form-group-luxury">
-              <label>หัวข้อแคมเปญ (Title) *</label>
+              <label>หัวข้อแคมเปญ *</label>
               <input type="text" id="popupCampaignTitle" placeholder="เช่น โครงการติวฟรี ตะลุยโจทย์พิชิตเกรด 4 &amp; สอบเข้า ม.1 / ม.4">
             </div>
 
             <div class="form-group-luxury">
-              <label>รายละเอียด / คำบรรยายโครงการ (Description) *</label>
+              <label>รายละเอียด / คำบรรยายโครงการ *</label>
               <textarea id="popupCampaignDesc" rows="3" placeholder="เขียนรายละเอียดเกี่ยวกับโครงการติวฟรี ใครสมัครได้บ้าง วิชาอะไร วันที่และสถานที่ติว"></textarea>
             </div>
 
@@ -967,7 +954,7 @@
                 </label>
                 <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; color: #b91c1c;">
                   <input type="checkbox" id="popupCampaignUploadRequired">
-                  <span>บังคับให้นักเรียนต้องแนบรูปภาพ (Required)</span>
+                  <span>บังคับให้นักเรียนต้องแนบรูปภาพ</span>
                 </label>
               </div>
               <div class="form-group-luxury" style="margin-bottom: 12px;">
@@ -1038,7 +1025,7 @@
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 14px;">
                 <div>
                   <h3 style="margin: 0; font-size: 1.25rem; color: var(--color-navy); font-weight: 800;">
-                    <i class="fa-solid fa-pen-to-square" style="color: var(--color-blue-brand);"></i> ปรับแต่งข้อความ &amp; คำพูดหน้าสมัครเรียน (Enrollment Modal Texts)
+                    <i class="fa-solid fa-pen-to-square" style="color: var(--color-blue-brand);"></i> ปรับแต่งข้อความ &amp; คำพูดหน้าสมัครเรียน
                   </h3>
                   <small style="color: var(--text-muted); display: block; margin-top: 4px;">
                     คุณสามารถแก้ไขคำพูด หัวข้อ และคำอธิบายทุกจุดในหน้าสมัครเรียนของนักเรียนได้จากที่นี่ โดยข้อความจะแสดงผลทันทีและบันทึกลงสู่ Cloud แบบถาวร
@@ -1057,7 +1044,7 @@
               <form id="formEnrollmentConfig" onsubmit="handleSaveEnrollmentConfig(event)">
                 
                 <!-- SECTION 1: HEADER & TITLE -->
-                <h4 class="editor-section-title"><i class="fa-solid fa-heading"></i> 1. ส่วนหัวหน้าต่างสมัครเรียน (Modal Header)</h4>
+                <h4 class="editor-section-title"><i class="fa-solid fa-heading"></i> 1. ส่วนหัวหน้าต่างสมัครเรียน</h4>
                 <div class="form-row-2col">
                   <div class="form-group-luxury">
                     <label for="cfgModalTitle">หัวข้อหลักบนหน้าต่างสมัคร *</label>
@@ -1072,7 +1059,7 @@
                 </div>
 
                 <!-- SECTION 2: LEARNING TYPES (ONSITE VS ONLINE) -->
-                <h4 class="editor-section-title" style="margin-top: 24px;"><i class="fa-solid fa-chalkboard-user"></i> 2. ตัวเลือกรูปแบบการเรียน (Step 1: Onsite vs Online)</h4>
+                <h4 class="editor-section-title" style="margin-top: 24px;"><i class="fa-solid fa-chalkboard-user"></i> 2. ตัวเลือกรูปแบบการเรียน</h4>
                 <div class="form-row-2col">
                   <div class="form-group-luxury">
                     <label for="cfgOnsiteTitle">ชื่อรูปแบบ Onsite *</label>
@@ -1103,7 +1090,7 @@
                 </div>
 
                 <!-- SECTION 4: STEP 2 CONFIRMATION & SUCCESS -->
-                <h4 class="editor-section-title" style="margin-top: 24px;"><i class="fa-solid fa-circle-check"></i> 4. หน้าแจ้งผลการสมัครสำเร็จ (Step 2: Confirmation View)</h4>
+                <h4 class="editor-section-title" style="margin-top: 24px;"><i class="fa-solid fa-circle-check"></i> 4. หน้าแจ้งผลการสมัครสำเร็จ</h4>
                 <div class="form-row-2col">
                   <div class="form-group-luxury">
                     <label for="cfgSuccessTitle">หัวข้อเมื่อสมัครสำเร็จ *</label>
@@ -1120,7 +1107,7 @@
                 </div>
 
                 <!-- SECTION 5: LINE CALLOUT & ACTION BUTTONS -->
-                <h4 class="editor-section-title" style="margin-top: 24px;"><i class="fa-brands fa-line" style="color: #06c755;"></i> 5. กล่องแจ้งเตือนทัก LINE &amp; ปุ่มดำเนินการ (LINE Callout &amp; Actions)</h4>
+                <h4 class="editor-section-title" style="margin-top: 24px;"><i class="fa-brands fa-line" style="color: #06c755;"></i> 5. กล่องแจ้งเตือนทัก LINE &amp; ปุ่มดำเนินการ</h4>
                 <div class="form-group-luxury">
                   <label for="cfgLineCalloutTitle">หัวข้อกล่องแจ้งเตือนทัก LINE *</label>
                   <input type="text" id="cfgLineCalloutTitle" required placeholder="เช่น ขั้นตอนสุดท้าย: ทักไปยืนยันการสมัครที่ LINE สถาบัน">
@@ -1136,7 +1123,7 @@
                     <input type="text" id="cfgLineBtnText" required placeholder="เช่น คลิกเพื่อทัก LINE ยืนยันการสมัครทันที">
                   </div>
                   <div class="form-group-luxury">
-                    <label for="cfgLineUrl">ลิงก์ LINE Official (LINE Add Friend URL) *</label>
+                    <label for="cfgLineUrl">ลิงก์ LINE Official *</label>
                     <input type="text" id="cfgLineUrl" required placeholder="เช่น https://lin.ee/RXrzi1G">
                   </div>
                 </div>
@@ -1157,7 +1144,7 @@
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
                     <div>
                       <h4 class="editor-section-title" style="margin: 0;">
-                        <i class="fa-solid fa-clipboard-question" style="color: var(--color-blue-brand);"></i> 6. จัดการข้อคำถามในแบบฟอร์มรับสมัคร (Form Questions &amp; Builder)
+                        <i class="fa-solid fa-clipboard-question" style="color: var(--color-blue-brand);"></i> 6. จัดการข้อคำถามในแบบฟอร์มรับสมัคร
                       </h4>
                       <small style="color: var(--text-muted); display: block; margin-top: 4px;">
                         คุณสามารถแก้ไขชื่อคำถาม (Label), คำอธิบายตัวอย่างในช่อง (Placeholder), และกำหนดว่าต้องบังคับกรอก (*) หรือไม่ ได้อย่างอิสระ
@@ -1383,14 +1370,14 @@
       <section id="tab-tutors" class="admin-tab-pane">
         <div class="admin-pane-header">
           <div>
-            <h2><i class="fa-solid fa-user-tie" style="color: var(--color-navy);"></i> จัดการทีมติวเตอร์ &amp; แยกหมวดหมู่ชัดเจน (Tutors Management)</h2>
+            <h2><i class="fa-solid fa-user-tie" style="color: var(--color-navy);"></i> ทีมติวเตอร์</h2>
             <p>แบ่งเป็น 2 ทีมชัดเจน: <strong>ทีมติวเตอร์หลัก (สอน Onsite)</strong> และ <strong>ทีมติวเตอร์สอน Online</strong> สามารถจัดลำดับและแก้ไขข้อมูลแยกกันได้อย่างอิสระ</p>
           </div>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="button" class="btn-primary" onclick="openAddTutorModal('onsite')" style="background: linear-gradient(135deg, #0284c7, #0369a1);">
+            <button type="button" class="btn-primary" onclick="openAddTutorModal('onsite')">
               <i class="fa-solid fa-school"></i> เพิ่มติวเตอร์หลัก (Onsite)
             </button>
-            <button type="button" class="btn-primary" onclick="openAddTutorModal('online')" style="background: linear-gradient(135deg, #7c3aed, #6d28d9);">
+            <button type="button" class="btn-secondary" onclick="openAddTutorModal('online')">
               <i class="fa-solid fa-laptop-code"></i> เพิ่มติวเตอร์สอน Online
             </button>
           </div>
@@ -1399,13 +1386,13 @@
         <!-- Filter Subtabs -->
         <div class="admin-enroll-subtabs" style="margin-bottom: 22px;">
           <button type="button" class="admin-subtab-btn active" id="btnTutorFilterAll" onclick="filterTutorsAdminTable('all')">
-            <i class="fa-solid fa-users"></i> แสดงติวเตอร์ทั้ง 2 ทีม
+            <i class="fa-solid fa-users"></i> ทั้งหมด
           </button>
           <button type="button" class="admin-subtab-btn" id="btnTutorFilterOnsite" onclick="filterTutorsAdminTable('onsite')">
-            <i class="fa-solid fa-school" style="color: #0284c7;"></i> 1. ทีมติวเตอร์หลัก (สอน Onsite) <span id="badgeCountOnsite" class="badge" style="background:#e0f2fe; color:#0369a1; margin-left:4px; font-weight:800;">4</span>
+            <i class="fa-solid fa-school" style="color: #0284c7;"></i> ติวเตอร์หลัก (Onsite) <span id="badgeCountOnsite" class="badge" style="background:#e0f2fe; color:#0369a1; margin-left:4px; font-weight:800;">4</span>
           </button>
           <button type="button" class="admin-subtab-btn" id="btnTutorFilterOnline" onclick="filterTutorsAdminTable('online')">
-            <i class="fa-solid fa-laptop" style="color: #7c3aed;"></i> 2. ทีมติวเตอร์สอน Online <span id="badgeCountOnline" class="badge" style="background:#ede9fe; color:#6d28d9; margin-left:4px; font-weight:800;">0</span>
+            <i class="fa-solid fa-laptop" style="color: #7c3aed;"></i> ติวเตอร์ Online <span id="badgeCountOnline" class="badge" style="background:#ede9fe; color:#6d28d9; margin-left:4px; font-weight:800;">0</span>
           </button>
         </div>
 
@@ -1414,24 +1401,19 @@
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
             <div>
               <h3 style="margin: 0; color: #0369a1; font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-school"></i> 1. ทีมติวเตอร์หลัก (สอน Onsite ประจำสถาบัน)
+                <i class="fa-solid fa-school"></i> ติวเตอร์หลัก (สอน Onsite)
                 <span id="labelCountOnsite" class="badge" style="background: #e0f2fe; color: #0369a1; font-size: 0.8rem; padding: 4px 10px;">4 ท่าน</span>
               </h3>
               <p style="margin: 4px 0 0 0; font-size: 0.84rem; color: var(--text-muted);">
                 ติวเตอร์ประจำสถาบัน The NEW GEN สอนสด Onsite ทุกคน (ติวเตอร์ 3 คนแรกของหมวดนี้จะแสดงใน Hero Section บนหน้าแรก)
               </p>
             </div>
-            <button type="button" class="btn-primary" onclick="openAddTutorModal('onsite')" style="font-size: 0.85rem; padding: 8px 16px; background: linear-gradient(135deg, #0284c7, #0369a1);">
+            <button type="button" class="btn-secondary" onclick="openAddTutorModal('onsite')" style="font-size: 0.85rem; padding: 8px 16px;">
               <i class="fa-solid fa-plus"></i> เพิ่มติวเตอร์หลัก (Onsite)
             </button>
           </div>
 
-          <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; color: #1e40af; font-size: 0.86rem;">
-            <i class="fa-solid fa-circle-info" style="font-size: 1.1rem; color: #2563eb;"></i>
-            <div>
-              กดปุ่ม <span style="background: #dbeafe; padding: 2px 6px; border-radius: 4px; font-weight: 700;">▲ เลื่อนขึ้น</span> หรือ <span style="background: #dbeafe; padding: 2px 6px; border-radius: 4px; font-weight: 700;">▼ เลื่อนลง</span> ในตาราง เพื่อจัดลำดับติวเตอร์หลักที่จะแสดงบนหน้าแรกและหน้าทีมติวเตอร์
-            </div>
-          </div>
+          <details class="adm-tip"><summary><i class="fa-solid fa-circle-info"></i> วิธีเรียงลำดับติวเตอร์</summary><div class="adm-tip-body">กดปุ่ม <span style="background: #dbeafe; padding: 2px 6px; border-radius: 4px; font-weight: 700;">▲ เลื่อนขึ้น</span> หรือ <span style="background: #dbeafe; padding: 2px 6px; border-radius: 4px; font-weight: 700;">▼ เลื่อนลง</span> ในตาราง เพื่อจัดลำดับติวเตอร์หลักที่จะแสดงบนหน้าแรกและหน้าทีมติวเตอร์</div></details>
 
           <div class="admin-table-card" style="box-shadow: none; border: 1px solid #e2e8f0;">
             <table class="admin-data-table">
@@ -1459,24 +1441,19 @@
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
             <div>
               <h3 style="margin: 0; color: #6d28d9; font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-laptop"></i> 2. ทีมติวเตอร์สอน Online
+                <i class="fa-solid fa-laptop"></i> ติวเตอร์สอน Online
                 <span id="labelCountOnline" class="badge" style="background: #ede9fe; color: #6d28d9; font-size: 0.8rem; padding: 4px 10px;">0 ท่าน</span>
               </h3>
               <p style="margin: 4px 0 0 0; font-size: 0.84rem; color: var(--text-muted);">
                 ติวเตอร์ที่รับผิดชอบการสอนสด Online และวิดีโอทบทวนสำหรับนักเรียนทั่วประเทศ (แยกแสดงหมวดหมู่อย่างชัดเจน)
               </p>
             </div>
-            <button type="button" class="btn-primary" onclick="openAddTutorModal('online')" style="font-size: 0.85rem; padding: 8px 16px; background: linear-gradient(135deg, #7c3aed, #6d28d9);">
+            <button type="button" class="btn-secondary" onclick="openAddTutorModal('online')" style="font-size: 0.85rem; padding: 8px 16px;">
               <i class="fa-solid fa-plus"></i> เพิ่มติวเตอร์สอน Online
             </button>
           </div>
 
-          <div style="background: #faf5ff; border: 1px solid #e9d5ff; border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; color: #6b21a8; font-size: 0.86rem;">
-            <i class="fa-solid fa-circle-info" style="font-size: 1.1rem; color: #7c3aed;"></i>
-            <div>
-              ข้อมูลติวเตอร์ในส่วนนี้จะถูกจัดไว้ในหมวด <strong>"ทีมติวเตอร์สอน Online"</strong> บนหน้าเว็บโดยอัตโนมัติ
-            </div>
-          </div>
+          <details class="adm-tip"><summary><i class="fa-solid fa-circle-info"></i> ติวเตอร์ Online แสดงที่ไหน</summary><div class="adm-tip-body">ข้อมูลติวเตอร์ในส่วนนี้จะถูกจัดไว้ในหมวด <strong>"ทีมติวเตอร์สอน Online"</strong> บนหน้าเว็บโดยอัตโนมัติ</div></details>
 
           <div class="admin-table-card" style="box-shadow: none; border: 1px solid #e2e8f0;">
             <table class="admin-data-table">
@@ -1502,7 +1479,7 @@
         <!-- Quote Banner Editor for Tutors Page -->
         <div class="admin-editor-card" style="margin-top: 24px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
-            <h3 class="editor-section-title" style="margin: 0;"><i class="fa-solid fa-quote-left" style="color: var(--color-gold);"></i> ข้อความคำคม / วิสัยทัศน์ในหน้าทีมติวเตอร์ (Quote Banner)</h3>
+            <h3 class="editor-section-title" style="margin: 0;"><i class="fa-solid fa-quote-left" style="color: var(--color-gold);"></i> ข้อความคำคม / วิสัยทัศน์ในหน้าทีมติวเตอร์</h3>
             <button type="button" class="btn-primary" style="padding: 7px 18px; font-size: 0.85rem;" onclick="saveTutorsQuoteForm()">
               <i class="fa-solid fa-floppy-disk"></i> บันทึกคำคม
             </button>
@@ -1522,7 +1499,7 @@
       <section id="tab-about" class="admin-tab-pane">
         <div class="admin-pane-header">
           <div>
-            <h2><i class="fa-solid fa-heart-pulse" style="color: var(--color-red-brand);"></i> จัดการเกี่ยวกับเรา & แรงบันดาลใจ (About Us & Inspiration)</h2>
+            <h2><i class="fa-solid fa-heart-pulse" style="color: var(--color-red-brand);"></i> เกี่ยวกับเรา &amp; แรงบันดาลใจ</h2>
             <p>แก้ไขเนื้อหาเรื่องราว "แรงบันดาลใจในการเป็น The NEW GEN", อัปโหลดรูปภาพเด่น, เพิ่มรูปภาพบรรยากาศ และข้อความบรรยาย</p>
           </div>
           <button type="button" class="btn-primary" id="btnSaveAbout" onclick="saveAboutSettingsForm()">
@@ -1538,7 +1515,7 @@
           <!-- Hero Description Banner Text -->
           <div class="form-group-luxury" style="background: #f0f7ff; border: 1.5px solid #bfdbfe; padding: 16px; border-radius: var(--radius-md); margin-bottom: 20px;">
             <label style="color: #1e40af; font-weight: 800; font-size: 0.95rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
-              <i class="fa-solid fa-quote-left"></i> ข้อความคำอธิบายใต้หัวข้อแบนเนอร์ด้านบน (Hero Description) *
+              <i class="fa-solid fa-quote-left"></i> ข้อความคำอธิบายใต้หัวข้อแบนเนอร์ด้านบน *
             </label>
             <p style="font-size: 0.82rem; color: #3b82f6; margin: 0 0 8px 0;">
               ข้อความนี้จะแสดงอยู่ใต้ "เกี่ยวกับเรา & แรงบันดาลใจ" ในแถบสีน้ำเงินด้านบนสุดของหน้า
@@ -1548,17 +1525,17 @@
           
           <div class="form-row-2col">
             <div class="form-group-luxury">
-              <label>ป้ายหัวข้อย่อย (Badge) *</label>
+              <label>ป้ายหัวข้อย่อย *</label>
               <input type="text" id="aboutBadge" placeholder="เช่น OUR INSPIRATION & STORY">
             </div>
             <div class="form-group-luxury">
-              <label>หัวข้อหลัก (Title) *</label>
+              <label>หัวข้อหลัก *</label>
               <input type="text" id="aboutTitle" placeholder="เช่น แรงบันดาลใจในการเป็น The NEW GEN">
             </div>
           </div>
 
           <div class="form-group-luxury">
-            <label>คำโปรยย่อย / สโลแกน (Subtitle) *</label>
+            <label>คำโปรยย่อย / สโลแกน *</label>
             <input type="text" id="aboutSubtitle" placeholder="เช่น กวดวิชาที่ไม่ใช่แค่ติวให้สอบผ่าน แต่คือพื้นที่สร้างอนาคตและจุดประกายความฝันของเด็ก GEN Z">
           </div>
 
@@ -1608,7 +1585,7 @@
           </div>
 
           <div class="form-group-luxury">
-            <label>เนื้อหาเรื่องราว / ข้อความแรงบันดาลใจ (Paragraphs) *</label>
+            <label>เนื้อหาเรื่องราว / ข้อความแรงบันดาลใจ *</label>
             <textarea id="aboutParagraphs" rows="6" placeholder="พิมพ์เรื่องเล่าแรงบันดาลใจที่นี่ สามารถเว้นวรรคขึ้นย่อหน้าใหม่ได้อิสระ..."></textarea>
             <small style="color: var(--text-muted); display: block; margin-top: 4px;">ระบบจะจัดย่อหน้าให้อัตโนมัติเมื่อกดเว้นวรรคบรรทัดใหม่</small>
           </div>
@@ -1619,7 +1596,7 @@
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
             <div>
               <h3 class="editor-section-title" style="margin: 0;">
-                <i class="fa-solid fa-images" style="color: var(--color-red-brand);"></i> รูปภาพบรรยากาศ & ภาพกิจกรรมประกอบ (Atmosphere Gallery)
+                <i class="fa-solid fa-images" style="color: var(--color-red-brand);"></i> รูปภาพบรรยากาศ & ภาพกิจกรรมประกอบ
               </h3>
               <p style="font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0 0;">
                 กดเพิ่มรูปภาพได้ตามต้องการ พร้อมใส่คำบรรยายใต้รูปภาพ
@@ -1638,7 +1615,7 @@
       <section id="tab-reviews" class="admin-tab-pane">
         <div class="admin-pane-header">
           <div>
-            <h2><i class="fa-solid fa-comments" style="color: var(--color-cyan);"></i> 1. รีวิวจริงจากนักเรียน (จัดเรียงลำดับภาพได้)</h2>
+            <h2><i class="fa-solid fa-comments" style="color: var(--color-cyan);"></i> รีวิวจริงจากนักเรียน</h2>
             <p>อัปโหลดรูปภาพรีวิวจริงของเด็กๆ (ภาพแชตไลน์ / ผลคะแนน / ใบประกาศ) จัดลำดับ เลื่อนตำแหน่งก่อน-หลังได้ตามต้องการ</p>
           </div>
           <button type="button" class="btn-primary" onclick="openAddReviewModal()">
@@ -1699,7 +1676,7 @@
       <section id="tab-videos" class="admin-tab-pane">
         <div class="admin-pane-header">
           <div>
-            <h2><i class="fa-brands fa-youtube" style="color: var(--color-red-brand);"></i> จัดการวิดีโอทดลองเรียนฟรี (Free Trial Videos)</h2>
+            <h2><i class="fa-brands fa-youtube" style="color: var(--color-red-brand);"></i> วิดีโอทดลองเรียนฟรี</h2>
             <p>เพิ่มหัวข้อบทเรียน ใส่ลิงก์ YouTube เพื่อดึงวิดีโอมาโชว์บนหน้าเว็บ</p>
           </div>
           <button type="button" class="btn-primary" onclick="openAddVideoModal()">
@@ -1730,7 +1707,7 @@
       <section id="tab-contact" class="admin-tab-pane">
         <div class="admin-pane-header">
           <div>
-            <h2><i class="fa-solid fa-address-book" style="color: var(--color-navy);"></i> จัดการข้อมูลติดต่อ & แผนที่ (Contact Info Management)</h2>
+            <h2><i class="fa-solid fa-address-book" style="color: var(--color-navy);"></i> ข้อมูลติดต่อ &amp; แผนที่</h2>
             <p>แก้ไขเบอร์โทร (เพิ่ม/ลบเบอร์ได้), LINE, Facebook, TikTok, Instagram, และลิงก์ Google Maps</p>
           </div>
           <button type="button" class="btn-primary" onclick="saveContactForm()">
@@ -1744,13 +1721,13 @@
             <h3 class="editor-section-title"><i class="fa-solid fa-share-nodes"></i> ช่องทางโซเชียลมีเดีย & LINE</h3>
             
             <div class="form-group-luxury">
-              <label>LINE ID (เช่น @thenewgen)</label>
-              <input type="text" id="editContactLineId">
+              <label>LINE ID</label>
+              <input type="text" id="editContactLineId" placeholder="เช่น @thenewgen">
             </div>
 
             <div class="form-group-luxury">
-              <label>ลิงก์ LINE Official (เช่น https://line.me/R/ti/p/~thenewgen)</label>
-              <input type="text" id="editContactLineUrl">
+              <label>ลิงก์ LINE Official</label>
+              <input type="text" id="editContactLineUrl" placeholder="https://line.me/R/ti/p/~thenewgen">
             </div>
 
             <div class="form-group-luxury">
@@ -1759,34 +1736,34 @@
             </div>
 
             <div class="form-group-luxury">
-              <label>ลิงก์เพจ Facebook (เช่น https://www.facebook.com/thenewgen)</label>
+              <label>ลิงก์เพจ Facebook</label>
               <input type="text" id="editContactFbUrl" placeholder="https://www.facebook.com/...">
             </div>
 
             <div class="form-row-2col">
               <div class="form-group-luxury">
-                <label>ชื่อบัญชี TikTok (เช่น @thenewgen)</label>
+                <label>ชื่อบัญชี TikTok</label>
                 <input type="text" id="editContactTiktok" placeholder="@thenewgen">
               </div>
               <div class="form-group-luxury">
-                <label>ลิงก์ TikTok (เช่น https://www.tiktok.com/@thenewgen)</label>
+                <label>ลิงก์ TikTok</label>
                 <input type="text" id="editContactTiktokUrl" placeholder="https://www.tiktok.com/@...">
               </div>
             </div>
 
             <div class="form-row-2col">
               <div class="form-group-luxury">
-                <label>ชื่อบัญชี Instagram (เช่น the.newgen)</label>
+                <label>ชื่อบัญชี Instagram</label>
                 <input type="text" id="editContactIg" placeholder="the.newgen">
               </div>
               <div class="form-group-luxury">
-                <label>ลิงก์ Instagram (เช่น https://www.instagram.com/the._newgen)</label>
+                <label>ลิงก์ Instagram</label>
                 <input type="text" id="editContactIgUrl" placeholder="https://www.instagram.com/...">
               </div>
             </div>
 
             <div class="form-group-luxury">
-              <label>ลิงก์ช่อง YouTube (เช่น https://www.youtube.com/...)</label>
+              <label>ลิงก์ช่อง YouTube</label>
               <input type="text" id="editContactYtUrl" placeholder="https://www.youtube.com/...">
             </div>
 
@@ -1797,7 +1774,7 @@
 
             <div class="form-group-luxury" style="background: #f0f7ff; border: 1.5px solid #bfdbfe; padding: 16px; border-radius: var(--radius-md); margin-top: 14px;">
               <label style="color: #1e40af; font-weight: 800; font-size: 0.95rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-quote-left"></i> ข้อความคำอธิบายสถาบันท้ายเว็บ (Footer Description) *
+                <i class="fa-solid fa-quote-left"></i> ข้อความคำอธิบายสถาบันท้ายเว็บ *
               </label>
               <p style="font-size: 0.82rem; color: #3b82f6; margin: 0 0 8px 0;">
                 ข้อความนี้จะแสดงอยู่ด้านล่างสุดของทุกหน้าใต้โลโก้สถาบัน The NEW GEN
@@ -1822,18 +1799,18 @@
             <h3 class="editor-section-title" style="margin-top: 28px;"><i class="fa-solid fa-map-location-dot"></i> ลิงก์แผนที่ Google Maps & แอปนำทาง</h3>
             
             <div class="form-group-luxury">
-              <label>ลิงก์เปิดใน Google Maps แอปพลิเคชัน (URL นำทาง เช่น https://maps.app.goo.gl/...)</label>
+              <label>ลิงก์นำทาง Google Maps (เปิดในแอป)</label>
               <input type="text" id="editContactMapAppUrl" placeholder="https://maps.app.goo.gl/..." style="width: 100%;">
               <small style="color: var(--text-muted); display: block; margin-top: 4px;">ใช้สำหรับปุ่ม "เปิดใน Google Maps แอปพลิเคชัน (นำทาง)" เพื่อให้กดแล้วเด้งเปิดแอป Maps ทันที</small>
             </div>
 
             <div class="form-group-luxury">
-              <label>ลิงก์ฝังแผนที่แสดงบนเว็บ (src จากแท็ก iframe ของ Google Maps)</label>
+              <label>ลิงก์ฝังแผนที่บนเว็บ <small style="font-weight:500; color:#64748b;">(src จาก iframe ของ Google Maps)</small></label>
               <textarea id="editContactMapUrl" rows="3" placeholder="https://www.google.com/maps/embed?..."></textarea>
             </div>
 
             <div class="form-group-luxury" style="margin-top: 18px;">
-              <label><i class="fa-solid fa-route" style="color: var(--color-red-brand);"></i> รูปภาพแผนที่เส้นทางภาพประกอบ (Graphic Road Map)</label>
+              <label><i class="fa-solid fa-route" style="color: var(--color-red-brand);"></i> รูปภาพแผนที่เส้นทางภาพประกอบ</label>
               <div class="img-upload-field-row">
                 <input type="file" id="editContactMapGraphicFile" accept="image/*" onchange="previewUploadImage(event, 'editContactMapGraphicPreview', 'editContactMapGraphicUrl')">
                 <input type="text" id="editContactMapGraphicUrl" placeholder="assets/images/map-graphic.jpg">
@@ -1902,57 +1879,6 @@
         </div>
       </section>
 
-      <!-- ================= 1.3 PEOPLE TAB (นักเรียน / บัญชีติวเตอร์) ================= -->
-      <section id="tab-people" class="admin-tab-pane">
-        <div class="admin-pane-header">
-          <div>
-            <h2><i class="fa-solid fa-id-card-clip" style="color: #0891b2;"></i> นักเรียน &amp; บัญชีติวเตอร์</h2>
-            <p>ติวเตอร์เช็คชื่อและบันทึกผลประเมินที่หน้า <b>ระบบติวเตอร์</b> · ผู้ปกครองดูผลของลูกผ่าน <b>ลิงก์ส่วนตัว</b> (ข้อมูลนักเรียนไม่แสดงบนหน้าเว็บสาธารณะ)</p>
-          </div>
-          <a href="staff.html" target="_blank" rel="noopener" class="btn-primary"><i class="fa-solid fa-user-check"></i> เปิดหน้าเช็คชื่อ / ประเมิน</a>
-        </div>
-        <div id="peopleNotice"></div>
-
-        <div class="admin-table-card people-card">
-          <h3><i class="fa-solid fa-chalkboard-user"></i> บัญชีติวเตอร์</h3>
-          <details class="people-howto">
-            <summary>วิธีเพิ่มบัญชีติวเตอร์ (ทำครั้งเดียวต่อคน)</summary>
-            <ol>
-              <li>Supabase → <b>Authentication</b> → <b>Users</b> → <b>Add user</b> → <b>Create new user</b> → ใส่อีเมลและรหัสผ่านของติวเตอร์ → ติ๊ก <b>Auto Confirm User</b> → Create</li>
-              <li>กลับมาที่นี่ กรอกอีเมลเดียวกันด้านล่าง เลือกโปรไฟล์ติวเตอร์ แล้วกดบันทึก</li>
-              <li>ส่งลิงก์ <b>หน้าระบบติวเตอร์ (staff.html)</b> + อีเมล/รหัสผ่านให้ติวเตอร์ทาง LINE ส่วนตัว</li>
-            </ol>
-            <p>ติวเตอร์เห็นเฉพาะคอร์สที่มีชื่อตัวเองเป็นผู้สอน (ตั้งในหน้าแก้ไขคอร์ส) + คอร์สที่ติ๊กเพิ่มด้านล่าง · ไม่เห็นเบอร์โทร ค่าเรียน หรือเมนูหลังบ้าน</p>
-          </details>
-          <form class="people-form" id="staffForm" onsubmit="saveStaffAccount(event)">
-            <label>อีเมลที่ใช้ล็อกอิน<input type="email" id="staffEmail" required placeholder="tutor@example.com"></label>
-            <label>ชื่อที่แสดง<input type="text" id="staffName" maxlength="60" placeholder="เช่น พี่แม็ค"></label>
-            <label>โปรไฟล์ติวเตอร์ (ผูกคอร์สที่สอนอัตโนมัติ)<select id="staffTutor"></select></label>
-            <label class="people-check"><input type="checkbox" id="staffActive" checked> เปิดใช้งานบัญชีนี้</label>
-            <div class="people-courses">
-              <span>คอร์สเพิ่มเติม (นอกจากคอร์สที่สอนอยู่แล้ว)</span>
-              <div id="staffCourses"></div>
-            </div>
-            <div class="people-form-actions">
-              <button type="button" class="btn-secondary" onclick="resetStaffForm()">ล้างฟอร์ม</button>
-              <button type="submit" class="btn-primary" id="btnSaveStaff"><i class="fa-solid fa-floppy-disk"></i> บันทึกบัญชีติวเตอร์</button>
-            </div>
-          </form>
-          <div id="staffList" class="people-list"></div>
-        </div>
-
-        <div class="admin-table-card people-card">
-          <h3><i class="fa-solid fa-children"></i> นักเรียน &amp; ลิงก์ผู้ปกครอง</h3>
-          <p class="people-desc">ระบบรวมใบสมัครที่ชื่อและเบอร์ผู้ปกครองตรงกันเป็นนักเรียนคนเดียวให้อัตโนมัติ (ลงหลายคอร์สก็เห็นในหน้าเดียว) · ถ้าจับคู่ผิด ใช้ปุ่ม "รวมกับ…" หรือ "แยกออก"</p>
-          <div class="people-toolbar">
-            <input type="search" id="studentSearch" placeholder="ค้นหาชื่อ / ชื่อเล่น / โรงเรียน" oninput="renderStudentList()">
-            <span id="studentCount"></span>
-            <button type="button" class="btn-secondary" onclick="loadAdminPeople()"><i class="fa-solid fa-rotate"></i> โหลดใหม่</button>
-          </div>
-          <div id="studentList" class="people-list"></div>
-        </div>
-      </section>
-
       <!-- ================= 1.2 SCHEDULE TAB ================= -->
       <section id="tab-schedule" class="admin-tab-pane">
         <div class="admin-pane-header">
@@ -1998,7 +1924,7 @@
       <section id="tab-system" class="admin-tab-pane">
         <div class="admin-pane-header">
           <div>
-            <h2><i class="fa-solid fa-sliders" style="color: var(--color-navy);"></i> ตั้งค่าระบบ (System Settings)</h2>
+            <h2><i class="fa-solid fa-sliders" style="color: var(--color-navy);"></i> ตั้งค่า &amp; สำรองข้อมูล</h2>
             <p>เปลี่ยนรหัสผ่านผู้ดูแลระบบ ความปลอดภัย และสำรอง/กู้คืนฐานข้อมูลสถาบัน</p>
           </div>
         </div>
@@ -2006,13 +1932,13 @@
         <!-- Sub-Tabs Navigation for System Settings -->
         <div class="admin-enroll-subtabs" style="margin-bottom: 22px;">
           <button type="button" class="admin-subtab-btn active" id="btnSystemSubtabSecurity" onclick="switchSystemSubtab('security')">
-            <i class="fa-solid fa-shield-halved"></i> 1. เปลี่ยนรหัสผ่านผู้ดูแลระบบ
+            <i class="fa-solid fa-shield-halved"></i> เปลี่ยนรหัสผ่าน
           </button>
           <button type="button" class="admin-subtab-btn" id="btnSystemSubtabBackup" onclick="switchSystemSubtab('backup')">
-            <i class="fa-solid fa-database"></i> 2. สำรอง &amp; กู้คืนข้อมูล (Backup &amp; Restore)
+            <i class="fa-solid fa-database"></i> สำรอง &amp; กู้คืน
           </button>
-          <button type="button" class="admin-subtab-btn" id="btnSystemSubtabCleanup" onclick="switchSystemSubtab('cleanup')" style="color: #b91c1c;">
-            <i class="fa-solid fa-broom"></i> 3. ล้างข้อมูล
+          <button type="button" class="admin-subtab-btn" id="btnSystemSubtabCleanup" onclick="switchSystemSubtab('cleanup')">
+            <i class="fa-solid fa-triangle-exclamation"></i> โซนอันตราย: ล้างข้อมูล
           </button>
         </div>
 
@@ -2027,7 +1953,7 @@
               </div>
 
               <div class="form-group-luxury" style="margin-bottom: 20px;">
-                <label><i class="fa-solid fa-lock"></i> รหัสผ่านปัจจุบัน (Current Password) *</label>
+                <label><i class="fa-solid fa-lock"></i> รหัสผ่านปัจจุบัน *</label>
                 <div class="password-input-wrap">
                   <input type="password" id="secCurrentPassword" placeholder="••••••••••••" required autocomplete="current-password">
                   <button type="button" class="btn-toggle-eye" onclick="toggleSecPass('secCurrentPassword', this)" aria-label="แสดงรหัสผ่าน">
@@ -2038,7 +1964,7 @@
               </div>
 
               <div class="form-group-luxury" style="margin-bottom: 20px;">
-                <label><i class="fa-solid fa-key"></i> รหัสผ่านใหม่ (New Password) *</label>
+                <label><i class="fa-solid fa-key"></i> รหัสผ่านใหม่ *</label>
                 <div class="password-input-wrap">
                   <input type="password" id="secNewPassword" placeholder="••••••••••••" required autocomplete="new-password" minlength="10">
                   <button type="button" class="btn-toggle-eye" onclick="toggleSecPass('secNewPassword', this)" aria-label="แสดงรหัสผ่าน">
@@ -2049,7 +1975,7 @@
               </div>
 
               <div class="form-group-luxury" style="margin-bottom: 24px;">
-                <label><i class="fa-solid fa-circle-check"></i> ยืนยันรหัสผ่านใหม่ (Confirm New Password) *</label>
+                <label><i class="fa-solid fa-circle-check"></i> ยืนยันรหัสผ่านใหม่ *</label>
                 <div class="password-input-wrap">
                   <input type="password" id="secConfirmPassword" placeholder="••••••••••••" required autocomplete="new-password" minlength="10">
                   <button type="button" class="btn-toggle-eye" onclick="toggleSecPass('secConfirmPassword', this)" aria-label="แสดงรหัสผ่าน">
@@ -2074,7 +2000,7 @@
         <div class="admin-editor-card" style="max-width: 700px;">
           <div class="backup-action-row">
             <div>
-              <h4><i class="fa-solid fa-download"></i> ดาวน์โหลดไฟล์ข้อมูลสำรอง (Export JSON)</h4>
+              <h4><i class="fa-solid fa-download"></i> ดาวน์โหลดไฟล์ข้อมูลสำรอง</h4>
               <p>ดาวน์โหลดข้อมูลคอร์ส ติวเตอร์ รีวิว วิดีโอ และข้อมูลติดต่อทั้งหมดเก็บไว้เป็นไฟล์ JSON ในคอมพิวเตอร์</p>
             </div>
             <button type="button" class="btn-primary" onclick="exportDataToJson()">
@@ -2086,7 +2012,7 @@
 
           <div class="backup-action-row">
             <div>
-              <h4><i class="fa-solid fa-upload"></i> นำเข้าข้อมูลจากไฟล์สำรอง (Import JSON)</h4>
+              <h4><i class="fa-solid fa-upload"></i> นำเข้าข้อมูลจากไฟล์สำรอง</h4>
               <p>เลือกไฟล์ JSON ที่เคยบันทึกไว้เพื่อนำข้อมูลกลับมาใช้งาน</p>
             </div>
             <input type="file" id="importJsonFileInput" accept=".json" style="display: none;" onchange="importDataFromJson(event)">
@@ -2095,17 +2021,6 @@
             </button>
           </div>
 
-          <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border-light);">
-
-          <div class="backup-action-row">
-            <div>
-              <h4 style="color: var(--color-red-brand);"><i class="fa-solid fa-rotate-left"></i> รีเซ็ตข้อมูลกลับสู่ค่าเริ่มต้นสถาบัน</h4>
-              <p>ล้างการแก้ไขทั้งหมด และนำข้อมูลคอร์สและติวเตอร์ตั้งต้น 100% กลับมา</p>
-            </div>
-            <button type="button" class="btn-danger-outline" onclick="resetToSystemDefaults()">
-              <i class="fa-solid fa-triangle-exclamation"></i> รีเซ็ตค่าเริ่มต้น
-            </button>
-          </div>
         </div>
         </div>
 
@@ -2136,6 +2051,18 @@
 
           <div class="admin-editor-card" id="cleanupPanel">
             <!-- Dynamically populated via JS -->
+          </div>
+
+          <div class="admin-editor-card adm-danger-card">
+          <div class="backup-action-row">
+            <div>
+              <h4 style="color: var(--color-red-brand);"><i class="fa-solid fa-rotate-left"></i> รีเซ็ตข้อมูลกลับสู่ค่าเริ่มต้นสถาบัน</h4>
+              <p>ล้างการแก้ไขทั้งหมด และนำข้อมูลคอร์สและติวเตอร์ตั้งต้น 100% กลับมา</p>
+            </div>
+            <button type="button" class="btn-danger-outline" onclick="resetToSystemDefaults()">
+              <i class="fa-solid fa-triangle-exclamation"></i> รีเซ็ตค่าเริ่มต้น
+            </button>
+          </div>
           </div>
         </div>
       </section>
@@ -2190,7 +2117,7 @@
           <div class="form-group-luxury" style="background: #f0fdf4; border: 1.5px solid #86efac; padding: 16px; border-radius: var(--radius-md); margin-bottom: 16px;">
             <div style="margin-bottom: 12px;">
               <label style="margin: 0; color: #166534; font-weight: 800; font-size: 0.95rem;">
-                <i class="fa-solid fa-users" style="color: #16a34a;"></i> ตั้งค่าจำนวนที่นั่งที่รับได้ &amp; โควตานักเรียน (Course Quota &amp; Live Capacity)
+                <i class="fa-solid fa-users" style="color: #16a34a;"></i> ตั้งค่าจำนวนที่นั่งที่รับได้ &amp; โควตานักเรียน
               </label>
               <small style="color: #15803d; display: block; margin-top: 2px;">
                 ระบบรับสมัครในเว็บไซต์โดยตรง: เมื่อมีนักเรียนสมัครเข้ามา ยอดที่นั่งคงเหลือจะลดลงแบบเรียลไทม์ และปิดรับสมัครอัตโนมัติเมื่อเต็ม
@@ -2219,7 +2146,7 @@
           <div class="form-group-luxury" style="background: #f8fafc; border: 1.5px solid #cbd5e1; padding: 12px 16px; border-radius: var(--radius-md); margin-bottom: 16px;">
             <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; margin: 0; font-weight: 700; color: var(--color-navy); font-size: 0.95rem;">
               <input type="checkbox" id="cIsFeatured" checked style="width: 18px; height: 18px; accent-color: var(--color-royal); cursor: pointer;">
-              <span>⭐ แสดงในคอร์สเรียนแนะนำบนหน้าแรก (Homepage Recommended Course)</span>
+              <span>⭐ แสดงในคอร์สเรียนแนะนำบนหน้าแรก</span>
             </label>
             <small style="color: var(--text-muted); display: block; margin-left: 28px; margin-top: 4px;">หากเลือก คอร์สนี้จะแสดงในสไลเดอร์ "คอร์สเรียนแนะนำ" บนหน้าแรกของเว็บไซต์</small>
           </div>
@@ -2251,7 +2178,7 @@
           <div style="background: #f0fdfa; border: 1.5px solid #99f6e4; padding: 16px; border-radius: var(--radius-md); margin-bottom: 16px;">
             <div style="margin-bottom: 12px;">
               <label style="margin: 0; color: #0f766e; font-weight: 800; font-size: 0.95rem;">
-                <i class="fa-solid fa-list-check" style="color: #0d9488;"></i> ข้อมูลสรุปการ์ดด้านขวา (Quick Info List)
+                <i class="fa-solid fa-list-check" style="color: #0d9488;"></i> ข้อมูลสรุปการ์ดด้านขวา
               </label>
               <small style="color: #115e59; display: block; margin-top: 2px;">
                 แก้ไขข้อความที่แสดงในการ์ดด้านขวาของหน้ารายละเอียดคอร์สได้ทั้งหมด (หากข้อไหนเว้นว่างไว้ ระบบจะซ่อนแถวนั้นให้อัตโนมัติ)
@@ -2300,7 +2227,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
               <div>
                 <label style="margin: 0; color: var(--color-navy); font-weight: 800; font-size: 0.95rem;">
-                  <i class="fa-solid fa-images" style="color: var(--color-cyan);"></i> เพิ่มรูปภาพขนาดใหญ่เพิ่มเติม (Gallery Posters)
+                  <i class="fa-solid fa-images" style="color: var(--color-cyan);"></i> เพิ่มรูปภาพขนาดใหญ่เพิ่มเติม
                 </label>
                 <small style="color: var(--text-muted); display: block;">กดเพิ่มรูปภาพขนาดใหญ่ได้ตามต้องการ เพื่อแสดงไว้ด้านบนของหน้ารายละเอียดคอร์ส</small>
               </div>
@@ -2327,7 +2254,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
               <div>
                 <label style="margin: 0; color: #92400e; font-weight: 800; font-size: 0.95rem;">
-                  <i class="fa-solid fa-star" style="color: var(--color-gold);"></i> จุดเด่นและสิทธิประโยชน์ของคอร์สนี้ (Highlights)
+                  <i class="fa-solid fa-star" style="color: var(--color-gold);"></i> จุดเด่นและสิทธิประโยชน์ของคอร์สนี้
                 </label>
                 <small style="color: #b45309; display: block;">แสดงเป็นข้อๆ ในหน้าดูรายละเอียดคอร์ส</small>
               </div>
@@ -2341,7 +2268,7 @@
           <!-- Target Audience (Item 4) -->
           <div class="form-group-luxury" style="background: #eff6ff; border: 1.5px solid #bfdbfe; padding: 16px; border-radius: var(--radius-md);">
             <label style="color: #1e40af; font-weight: 800; font-size: 0.95rem; margin-bottom: 6px; display: block;">
-              <i class="fa-solid fa-bullseye" style="color: #2563eb;"></i> คอร์สนี้เหมาะกับใคร ? (Target Audience)
+              <i class="fa-solid fa-bullseye" style="color: #2563eb;"></i> คอร์สนี้เหมาะกับใคร ?
             </label>
             <textarea id="cTargetAudience" rows="3" placeholder="เช่น - นักเรียนระดับชั้น ป.4 - ป.6 ที่ต้องการปูพื้นฐานเข้มข้น&#10;- น้องๆ ที่ต้องการเตรียมตัวสอบเข้า ม.1 ห้อง Gifted / ห้องเรียนพิเศษ&#10;- ผู้ที่ต้องการเทคนิคคิดลัดและตะลุยโจทย์จริง"></textarea>
             <small style="color: #3b82f6; display: block; margin-top: 4px;">ใส่เครื่องหมาย - หรือ • ด้านหน้าแต่ละบรรทัดเพื่อแสดงเป็นข้อๆ ในหน้าดูรายละเอียดคอร์ส</small>
@@ -2350,7 +2277,7 @@
           <!-- Benefits (Item 4) -->
           <div class="form-group-luxury" style="background: #fdf4ff; border: 1.5px solid #f0abfc; padding: 16px; border-radius: var(--radius-md);">
             <label style="color: #86198f; font-weight: 800; font-size: 0.95rem; margin-bottom: 6px; display: block;">
-              <i class="fa-solid fa-gift" style="color: #c026d3;"></i> สิ่งที่จะได้รับจากคอร์สนี้ (Benefits)
+              <i class="fa-solid fa-gift" style="color: #c026d3;"></i> สิ่งที่จะได้รับจากคอร์สนี้
             </label>
             <textarea id="cBenefits" rows="3" placeholder="เช่น - ฟรี! เอกสารและแบบฝึกหัดเก็งแนวข้อสอบตลอดคอร์ส&#10;- วิดีโอดูทบทวนย้อนหลังได้ตลอดเวลา&#10;- ทีมติวเตอร์ดูแลใกล้ชิด ซักถามข้อสงสัยได้ทันที"></textarea>
             <small style="color: #a21caf; display: block; margin-top: 4px;">ใส่เครื่องหมาย - หรือ • ด้านหน้าแต่ละบรรทัดเพื่อแสดงเป็นข้อๆ ในหน้าดูรายละเอียดคอร์ส</small>
@@ -2361,7 +2288,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
               <div>
                 <label style="margin: 0; color: #075985; font-weight: 800; font-size: 0.95rem;">
-                  <i class="fa-solid fa-calendar-days" style="color: #0284c7;"></i> ตารางเรียนและรอบเวลา (Schedule Table)
+                  <i class="fa-solid fa-calendar-days" style="color: #0284c7;"></i> ตารางเรียนและรอบเวลา
                 </label>
                 <small style="color: #0369a1; display: block;">กำหนดกลุ่มเรียน เวลาเรียน วันที่เริ่ม-สิ้นสุด และ<b>จำนวนที่นั่งออนไซต์ของแต่ละรอบ</b> (ต้องกรอกทุกรอบ) — ทุกรอบรับ<b>ออนไลน์ได้เสมอ ไม่จำกัดจำนวน</b> / ติ๊ก "💻 เปิดรับเฉพาะออนไลน์" = ปิดรับออนไซต์ของรอบนั้น / ออนไซต์เต็มโควตา ระบบติ๊กให้อัตโนมัติ (ถ้าจะเปิดออนไซต์อีก ให้เพิ่มจำนวนรับแล้วเอาติ๊กออกเอง)</small>
               </div>
@@ -2374,7 +2301,7 @@
             <!-- Schedule Note & Reservation Remarks (Item 4) -->
             <div style="margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed #bae6fd;">
               <label style="color: #0369a1; font-weight: 700; font-size: 0.88rem; display: block; margin-bottom: 4px;">
-                <i class="fa-solid fa-circle-info"></i> หมายเหตุตารางเรียน / เงื่อนไขการสำรองที่นั่ง (Schedule & Reservation Note)
+                <i class="fa-solid fa-circle-info"></i> หมายเหตุตารางเรียน / เงื่อนไขการสำรองที่นั่ง
               </label>
               <textarea id="cScheduleNote" rows="3" placeholder="เช่น * สำรองที่นั่งล่วงหน้าเพียง 1,000 บาท ส่วนที่เหลือชำระวันเปิดเรียน&#10;* ขอสงวนสิทธิ์ปิดรับสมัครเมื่อที่นั่งเต็มตามเกณฑ์"></textarea>
               <small style="color: #64748b; font-size: 0.78rem; display: block; margin-top: 3px;">
@@ -2403,7 +2330,7 @@
           <div class="form-group-luxury" style="background: #f0fdf4; border: 1.5px solid #86efac; padding: 18px; border-radius: var(--radius-md);">
             <div>
               <label style="margin: 0; color: #166534; font-weight: 800; font-size: 1rem;">
-                <i class="fa-solid fa-user-tie" style="color: #16a34a;"></i> เลือกติวเตอร์ที่สอนในคอร์สนี้ (Select Tutors Teaching This Course) *
+                <i class="fa-solid fa-user-tie" style="color: #16a34a;"></i> เลือกติวเตอร์ที่สอนในคอร์สนี้ *
               </label>
               <small style="color: #15803d; display: block; margin-top: 4px; margin-bottom: 12px;">
                 ติ๊กเลือกเฉพาะติวเตอร์ผู้สอนในคอร์สนี้ ระบบจะดึงเฉพาะติวเตอร์ที่เลือกไปแสดงในหน้ารายละเอียดคอร์สเรียน (ไม่ขึ้นทุกคน)
@@ -2419,7 +2346,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
               <div>
                 <label style="margin: 0; font-size: 1rem; color: var(--color-navy); font-weight: 800;">
-                  <i class="fa-solid fa-layer-group" style="color: var(--color-cyan);"></i> หัวข้อเพิ่มเติมที่ต้องการอธิบาย (Custom Sections Builder)
+                  <i class="fa-solid fa-layer-group" style="color: var(--color-cyan);"></i> หัวข้อเพิ่มเติมที่ต้องการอธิบาย
                 </label>
                 <p style="font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0 0;">
                   กดเพิ่มหัวข้อได้อิสระ เช่น ข้อมูลเตรียมตัวสอบ, โครงสร้างเนื้อหา, หรือระเบียบการเรียน เมื่อลูกค้ากดดูรายละเอียดคอร์สจะขึ้นแสดงทันที
@@ -2484,7 +2411,7 @@
   <div class="admin-modal-backdrop" id="modalCategories">
     <div class="admin-modal-card" style="max-width: 650px;">
       <div class="admin-modal-header">
-        <h3><i class="fa-solid fa-tags" style="color: var(--color-navy);"></i> จัดการระดับชั้นเรียน (Grade Levels)</h3>
+        <h3><i class="fa-solid fa-tags" style="color: var(--color-navy);"></i> จัดการระดับชั้นเรียน</h3>
         <button type="button" class="admin-modal-close" onclick="closeModal('modalCategories')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="admin-modal-body">
@@ -2600,7 +2527,7 @@
               <input type="text" id="tSubjects" placeholder="เช่น เคมี&วิทยาศาสตร์">
             </div>
             <div class="form-group-luxury">
-              <label>วิชาที่แสดงบนการ์ดหน้าแรก (Hero Badge)</label>
+              <label>วิชาที่แสดงบนการ์ดหน้าแรก</label>
               <input type="text" id="tHeroBadge" placeholder="เช่น เคมี&วิทยาศาสตร์">
             </div>
           </div>
@@ -3036,7 +2963,7 @@
             <i class="fa-solid fa-file-excel"></i>
           </div>
           <div>
-            <h3 style="margin: 0; font-size: 1.15rem; color: var(--color-navy);">ส่งออกรายชื่อผู้สมัคร (Export to Excel)</h3>
+            <h3 style="margin: 0; font-size: 1.15rem; color: var(--color-navy);">ส่งออกรายชื่อผู้สมัคร</h3>
             <span style="font-size: 0.8rem; color: #64748b;">ดาวน์โหลดไฟล์ข้อมูลนักเรียนเพื่อเปิดใน Microsoft Excel หรือ Sheets</span>
           </div>
         </div>
@@ -3053,7 +2980,7 @@
             <label style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1.5px solid #e2e8f0; border-radius: 8px; cursor: pointer; transition: all 0.2s;" id="labelExportAll" class="export-opt-label">
               <input type="radio" name="exportScope" value="all" id="exportRadioAll" checked onchange="toggleExportCourseSelect(false)" style="margin-top: 3px; accent-color: #2563eb;">
               <div>
-                <div style="font-weight: 700; color: #1e293b; font-size: 0.92rem;">📁 ส่งออกทุกคอร์สรวมกัน (All Courses)</div>
+                <div style="font-weight: 700; color: #1e293b; font-size: 0.92rem;">📁 ส่งออกทุกคอร์สรวมกัน</div>
                 <div style="font-size: 0.8rem; color: #64748b;">รวบรวมรายชื่อผู้สมัครจากทุกคอร์สเรียน พร้อมคอลัมน์ระบุชื่อคอร์สชัดเจน</div>
               </div>
             </label>
@@ -3061,7 +2988,7 @@
             <label style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1.5px solid #e2e8f0; border-radius: 8px; cursor: pointer; transition: all 0.2s;" id="labelExportSpecific" class="export-opt-label">
               <input type="radio" name="exportScope" value="single" id="exportRadioSingle" onchange="toggleExportCourseSelect(true)" style="margin-top: 3px; accent-color: #2563eb;">
               <div style="width: 100%;">
-                <div style="font-weight: 700; color: #1e293b; font-size: 0.92rem;">🎯 ส่งออกเฉพาะคอร์สเรียนที่เลือก (Specific Course)</div>
+                <div style="font-weight: 700; color: #1e293b; font-size: 0.92rem;">🎯 ส่งออกเฉพาะคอร์สเรียนที่เลือก</div>
                 <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 8px;">แยกไฟล์รายชื่อเฉพาะนักเรียนที่ลงทะเบียนในคอร์สที่ต้องการ</div>
                 
                 <div id="exportCourseSelectWrap" style="display: none; margin-top: 8px;">
@@ -3123,7 +3050,7 @@
               </select>
             </div>
             <div class="form-group-luxury">
-              <label>คำใบ้ในช่องกรอก (Placeholder)</label>
+              <label>คำใบ้ในช่องกรอก</label>
               <input type="text" id="customQPlaceholder" placeholder="เช่น เช่น Facebook, TikTok, เพื่อนแนะนำ">
             </div>
           </div>
@@ -3177,7 +3104,7 @@
               <small style="color: var(--text-muted);">ชื่อแพ็คเกจที่แสดงบนหน้าเว็บและการ์ดคอร์ส</small>
             </div>
             <div class="form-group-luxury">
-              <label for="bundleBadge">ป้ายแท็กกำกับ (Badge)</label>
+              <label for="bundleBadge">ป้ายแท็กกำกับ</label>
               <input type="text" id="bundleBadge" placeholder="เช่น 🔥 แพ็คคู่สุดคุ้ม หรือ ยอดนิยม ประหยัด 500.-">
               <small style="color: var(--text-muted);">ป้ายแท็กสีสดใสติดมุมบนของการ์ด</small>
             </div>
@@ -3249,7 +3176,7 @@
           <!-- Cover Image Settings (Hybrid: 3D Stack vs Custom) -->
           <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: var(--radius-md); padding: 18px; margin-bottom: 20px;">
             <label style="font-weight: 800; color: var(--color-navy); font-size: 0.95rem; margin-bottom: 12px; display: block;">
-              <i class="fa-solid fa-image" style="color: #2563eb;"></i> รูปภาพหน้าปกแพ็คเกจ (Cover Visual)
+              <i class="fa-solid fa-image" style="color: #2563eb;"></i> รูปภาพหน้าปกแพ็คเกจ
             </label>
 
             <div style="display: flex; gap: 24px; margin-bottom: 16px; flex-wrap: wrap;">
@@ -3259,7 +3186,7 @@
               </label>
               <label style="display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer;">
                 <input type="radio" name="bundleImageMode" value="custom" onchange="toggleBundleImageMode(this.value)">
-                <span>🖼️ อัปโหลดรูปโปสเตอร์เฉพาะแพ็คเกจ (Custom Image)</span>
+                <span>🖼️ อัปโหลดรูปโปสเตอร์เฉพาะแพ็คเกจ</span>
               </label>
             </div>
 
@@ -3292,7 +3219,7 @@
           <!-- Order & Priority Settings (ลำดับการแสดงผล) -->
           <div class="form-group-luxury" style="margin-bottom: 20px; background: #fff5f5; border: 1.5px solid #fed7d7; border-radius: var(--radius-md); padding: 14px 18px;">
             <label for="bundleOrder" style="font-weight: 800; color: #be123c; display: flex; align-items: center; gap: 8px;">
-              <i class="fa-solid fa-arrow-down-1-9"></i> ลำดับการแสดงผลในหน้าแรก / คอร์สแนะนำ (Display Order)
+              <i class="fa-solid fa-arrow-down-1-9"></i> ลำดับการแสดงผลในหน้าแรก / คอร์สแนะนำ
             </label>
             <div style="display: flex; align-items: center; gap: 14px; margin-top: 6px; flex-wrap: wrap;">
               <input type="number" id="bundleOrder" value="1" min="1" step="1" style="width: 110px; font-weight: 800; font-size: 1.1rem; color: #e11d48; text-align: center; border: 1.5px solid #f87171; border-radius: 8px; padding: 6px 12px; background: #ffffff;">
@@ -3306,15 +3233,15 @@
           <div style="background: #f1f5f9; padding: 14px 18px; border-radius: var(--radius-md); display: flex; gap: 24px; flex-wrap: wrap; align-items: center;">
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; color: var(--color-navy); margin: 0;">
               <input type="checkbox" id="bundleShowInCourses" checked style="accent-color: #2563eb; width: 18px; height: 18px;">
-              <span>แสดงในหน้าคอร์สเรียนทั้งหมด (courses.html)</span>
+              <span>แสดงในหน้าคอร์สเรียนทั้งหมด</span>
             </label>
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; color: var(--color-navy); margin: 0;">
               <input type="checkbox" id="bundleShowInHome" checked style="accent-color: #2563eb; width: 18px; height: 18px;">
-              <span>แสดงในหน้าแรก / คอร์สแนะนำ (index.html)</span>
+              <span>แสดงในหน้าแรก / คอร์สแนะนำ</span>
             </label>
             <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; color: #16a34a; margin: 0;">
               <input type="checkbox" id="bundleActive" checked style="accent-color: #16a34a; width: 18px; height: 18px;">
-              <span>เปิดใช้งานแพ็คเกจนี้ (Active)</span>
+              <span>เปิดใช้งานแพ็คเกจนี้</span>
             </label>
           </div>
 
@@ -3440,7 +3367,7 @@
         <div style="background: #f8fafc; padding: 12px 16px; border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 10px;">
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; color: #1e293b; margin: 0;">
             <input type="checkbox" id="csActive" checked style="width: 18px; height: 18px; accent-color: #16a34a;">
-            <span>เปิดรับสมัครวิชานี้ (Active)</span>
+            <span>เปิดรับสมัครวิชานี้</span>
           </label>
         </div>
 
@@ -3479,7 +3406,7 @@
             </select>
           </div>
           <div class="form-group-luxury">
-            <label for="cqPlaceholder">คำอธิบายตัวอย่างในช่อง (Placeholder)</label>
+            <label for="cqPlaceholder">คำอธิบายตัวอย่างในช่อง</label>
             <input type="text" id="cqPlaceholder" placeholder="เช่น ระบุชื่อโรงเรียน หรือความคาดหวัง">
           </div>
         </div>
@@ -3512,10 +3439,10 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-  <script src="assets/js/courses-data.js?v=20261212-pay"></script>
+  <script src="assets/js/courses-data.js?v=20261212-pay2"></script>
   <script src="assets/js/admin-stats.js?v=20261117-nav"></script>
-  <script src="assets/js/admin.js?v=20261212-pay"></script>
-  <script src="assets/js/admin-payments.js?v=20261212-pay"></script>
-  <script src="assets/js/admin-look.js?v=20261212-adm"></script>
+  <script src="assets/js/admin.js?v=20261212-pay2"></script>
+  <script src="assets/js/admin-payments.js?v=20261212-pay2"></script>
+  <script src="assets/js/admin-look.js?v=20261212-adm2"></script>
 </body>
 </html>

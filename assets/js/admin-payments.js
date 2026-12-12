@@ -26,7 +26,8 @@
     ['paidDate', 'วันที่โอน'], ['paidTime', 'เวลาที่โอน'], ['slip', 'สลิปการโอน', true], ['note', 'หมายเหตุ']
   ];
   const LISTS = [
-    ['courses', 'คอร์สที่ให้เลือก', 'fa-book-open', 'เช่น คอร์ส ม.1 เทอม 2'],
+    ['courses', 'คอร์สเรียนปกติ', 'fa-book-open', 'เช่น คอร์ส ม.1 เทอม 2'],
+    ['bundles', 'แพ็คคอร์ส', 'fa-boxes-stacked', 'เช่น แพ็ค ม.4 ฟิสิกส์-เคมี'],
     ['installments', 'งวดที่ชำระ', 'fa-layer-group', 'เช่น งวดที่ 4'],
     ['grades', 'ชั้นเรียน', 'fa-user-graduate', 'เช่น ม.6 (Dek70)'],
     ['noteChips', 'ปุ่มช่วยเขียนหมายเหตุ', 'fa-tags', 'เช่น ชำระค่าหนังสือ']
@@ -49,6 +50,8 @@
   const num = a => { const n = Number(String(a || '').replace(/[^\d.]/g, '')); return isFinite(n) ? n : 0; };
   const baht = n => n.toLocaleString('th-TH', { maximumFractionDigits: 2 });
   const d = r => r.data || {};
+  const BUNDLE_PREFIX = 'แพ็คคอร์ส: '; // payment.js ใส่หน้าชื่อแพ็คตอนส่ง
+  const isBundle = s => String(s || '').indexOf(BUNDLE_PREFIX) === 0;
   const missingTable = msg => /PGRST205|PGRST202|does not exist|Could not find the table|relation .*payments|404/i.test(String(msg || ''));
 
   /* ---------------- โหลดข้อมูล ---------------- */
@@ -141,7 +144,16 @@
       if (!el) return;
       el.innerHTML = `<option value="">${label}</option>` + values.map(v => `<option ${flt[key] === v ? 'selected' : ''}>${esc(v)}</option>`).join('');
     };
-    fill('paFltCourse', 'ทุกคอร์ส', uniq(all.map(r => d(r).course)).sort((a, b) => a.localeCompare(b, 'th')), 'course');
+    const cs = uniq(all.map(r => d(r).course)).sort((a, b) => a.localeCompare(b, 'th'));
+    const cel = $('paFltCourse');
+    if (cel) {
+      const o = v => `<option value="${esc(v)}" ${flt.course === v ? 'selected' : ''}>${esc(isBundle(v) ? v.slice(BUNDLE_PREFIX.length) : v)}</option>`;
+      const nb = cs.filter(v => !isBundle(v)), bb = cs.filter(isBundle);
+      cel.innerHTML = '<option value="">ทุกคอร์ส</option>'
+        + (bb.length ? `<option value="__course__" ${flt.course === '__course__' ? 'selected' : ''}>เฉพาะคอร์สเรียนปกติ</option><option value="__bundle__" ${flt.course === '__bundle__' ? 'selected' : ''}>เฉพาะแพ็คคอร์ส</option>` : '')
+        + (nb.length ? `<optgroup label="${bb.length ? 'คอร์สเรียนปกติ' : 'คอร์ส'}">${nb.map(o).join('')}</optgroup>` : '')
+        + (bb.length ? `<optgroup label="แพ็คคอร์ส">${bb.map(o).join('')}</optgroup>` : '');
+    }
     fill('paFltInst', 'ทุกงวด', uniq([...(c.installments || []), ...all.map(r => d(r).installment)]), 'installment');
     fill('paFltGrade', 'ทุกชั้น', uniq([...(c.grades || []), ...all.map(r => d(r).grade)]), 'grade');
   }
@@ -153,7 +165,9 @@
     return (rows || []).filter(r => {
       const x = d(r);
       if (flt.status && r.status !== flt.status) return false;
-      if (flt.course && x.course !== flt.course) return false;
+      if (flt.course === '__bundle__') { if (!isBundle(x.course)) return false; }
+      else if (flt.course === '__course__') { if (isBundle(x.course)) return false; }
+      else if (flt.course && x.course !== flt.course) return false;
       if (flt.installment && x.installment !== flt.installment) return false;
       if (flt.grade && x.grade !== flt.grade) return false;
       if (flt.from || flt.to) {
@@ -223,7 +237,7 @@
         return `<tr class="pa-tr pa-tr-${esc(r.status)}" data-open="${esc(r.id)}">
           <td data-l="แจ้งเมื่อ"><div class="pa-when">${esc(thDateTime(r.created_at))}</div><div class="pa-ref">${esc(r.id)}${x.duplicateOf ? ' <span class="pa-dup" title="สลิปเดียวกับ ' + esc(x.duplicateOf) + '"><i class="fa-solid fa-clone"></i> สลิปซ้ำ</span>' : ''}</div></td>
           <td data-l="นักเรียน"><div class="pa-name">${esc(x.studentName)}${x.nickname ? ` <span>(${esc(x.nickname)})</span>` : ''}</div><div class="pa-sub">${[x.grade, x.school].filter(Boolean).map(esc).join(' · ')}</div>${x.phone ? `<div class="pa-sub"><i class="fa-solid fa-phone"></i> ${esc(x.phone)}</div>` : ''}</td>
-          <td data-l="คอร์ส / งวด"><div>${esc(x.course || '-')}</div><div class="pa-sub">${esc(x.installment || '')}</div></td>
+          <td data-l="คอร์ส / งวด"><div>${isBundle(x.course) ? '<span class="pa-pack">แพ็ค</span> ' + esc(x.course.slice(BUNDLE_PREFIX.length)) : esc(x.course || '-')}</div><div class="pa-sub">${esc(x.installment || '')}</div></td>
           <td data-l="ยอดเงิน" class="pa-r pa-amt">${x.amount ? esc(num(x.amount) > 0 ? baht(num(x.amount)) : x.amount) + ' ฿' : '-'}</td>
           <td data-l="โอนเมื่อ"><div class="pa-when">${esc(thDate(x.paidDate)) || '-'}</div>${x.paidTime ? `<div class="pa-sub">${esc(x.paidTime)} น.</div>` : ''}</td>
           <td data-l="สถานะ">${statusPill(r.status)}</td>
@@ -292,7 +306,7 @@
             ${row('ชั้น', esc(x.grade))}
             ${row('โรงเรียน', esc(x.school))}
             ${row('เบอร์ผู้ปกครอง', x.phone ? `<a href="tel:${esc(String(x.phone).replace(/[^\d+]/g, ''))}">${esc(x.phone)}</a>` : '')}
-            ${row('คอร์ส', esc(x.course))}
+            ${row(isBundle(x.course) ? 'แพ็คคอร์ส' : 'คอร์ส', esc(isBundle(x.course) ? x.course.slice(BUNDLE_PREFIX.length) : x.course))}
             ${row('งวด', esc(x.installment))}
             ${row('ยอดเงิน', x.amount ? `<b class="pa-amt">${esc(x.amount)} บาท</b>` : '')}
             ${row('วัน-เวลาโอน', [thDate(x.paidDate), x.paidTime ? x.paidTime + ' น.' : ''].filter(Boolean).map(esc).join(' '))}
@@ -397,12 +411,17 @@
 
   /* ---------------- ตั้งค่าหน้าแจ้งชำระ ---------------- */
   const siteCourses = () => (db() ? db().getCourses().filter(c => !c.isHidden).map(c => c.title).filter(Boolean) : []);
+  const siteBundles = () => (db() ? db().getBundles().filter(b => b && b.active !== false).slice().sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)).map(b => String(b.name || '').trim()).filter(Boolean) : []);
+  const SITE = { courses: siteCourses, bundles: siteBundles };
+  const MODE = { courses: 'courseMode', bundles: 'bundleMode' };
 
   function makeDraft() {
     const raw = db().getPaymentSettings();
     const c = JSON.parse(JSON.stringify(db().getPaymentConfig()));
     c.courseMode = Array.isArray(raw.courses) && raw.courses.length ? 'custom' : 'auto';
     if (c.courseMode === 'auto') c.courses = [];
+    c.bundleMode = Array.isArray(raw.bundles) && raw.bundles.length ? 'custom' : 'auto';
+    if (c.bundleMode === 'auto') c.bundles = [];
     return c;
   }
 
@@ -413,13 +432,16 @@
   }
 
   function listEditor(key, title, icon, ph) {
-    const auto = key === 'courses' && draft.courseMode === 'auto';
-    const items = auto ? siteCourses() : draft[key];
-    return `<div class="pa-set-card pa-list-card" data-list="${key}">
-      <h4><i class="fa-solid ${icon}"></i> ${title} <small>${items.length} รายการ</small></h4>
-      ${key === 'courses' ? `<div class="pa-mode">
-          <label><input type="radio" name="paCourseMode" value="auto" ${auto ? 'checked' : ''}> ใช้รายชื่อคอร์สบนเว็บอัตโนมัติ <small>(เพิ่ม/ซ่อนคอร์สที่เมนู 1 แล้วตามให้เอง)</small></label>
-          <label><input type="radio" name="paCourseMode" value="custom" ${auto ? '' : 'checked'}> กำหนดรายการเอง <small>(เพิ่ม-ลบ-เรียงได้)</small></label>
+    const auto = !!MODE[key] && draft[MODE[key]] === 'auto';
+    const items = auto ? SITE[key]() : draft[key];
+    const off = key === 'bundles' && !draft.showBundles;
+    const rname = key === 'bundles' ? 'paBundleMode' : 'paCourseMode';
+    return `<div class="pa-set-card pa-list-card ${off ? 'is-off' : ''}" data-list="${key}">
+      <h4><i class="fa-solid ${icon}"></i> ${title} <small>${off ? 'ปิดอยู่' : items.length + ' รายการ'}</small></h4>
+      ${key === 'bundles' ? `<label class="pa-switch pa-switch-sm"><input type="checkbox" data-set="showBundles" ${draft.showBundles ? 'checked' : ''}><span class="pa-switch-ui"></span><span>ให้ผู้ปกครองเลือก "แพ็คคอร์ส" ได้</span></label>` : ''}
+      ${MODE[key] ? `<div class="pa-mode">
+          <label><input type="radio" name="${rname}" value="auto" ${auto ? 'checked' : ''}> ${key === 'bundles' ? 'ใช้แพ็คคอร์สที่เปิดขายบนเว็บ' : 'ใช้รายชื่อคอร์สบนเว็บ'}อัตโนมัติ <small>(${key === 'bundles' ? 'สร้าง/ปิดขายที่เมนูแพ็คคอร์สเรียน' : 'เพิ่ม/ซ่อนคอร์สที่เมนูคอร์สเรียน'} แล้วตามให้เอง · หน้าเว็บจัดกลุ่มตามระดับชั้นให้)</small></label>
+          <label><input type="radio" name="${rname}" value="custom" ${auto ? '' : 'checked'}> กำหนดรายการเอง <small>(เพิ่ม-ลบ-เรียงได้)</small></label>
         </div>` : ''}
       <ol class="pa-li-list ${auto ? 'is-auto' : ''}">${items.map((v, i) => auto
         ? `<li><span class="pa-li-auto">${esc(v)}</span></li>`
@@ -428,7 +450,7 @@
             <button type="button" data-mv="1" data-i="${i}" ${i === items.length - 1 ? 'disabled' : ''} title="ลง"><i class="fa-solid fa-arrow-down"></i></button>
             <button type="button" class="pa-li-del" data-rm="${i}" title="ลบ"><i class="fa-solid fa-trash-can"></i></button></li>`).join('')}</ol>
       ${auto ? '' : `<div class="pa-li-add"><input type="text" placeholder="${esc(ph)}" data-add-input maxlength="120"><button type="button" data-add><i class="fa-solid fa-plus"></i> เพิ่ม</button></div>
-        ${key === 'courses' ? '<button type="button" class="pa-li-pull" data-pull-courses><i class="fa-solid fa-cloud-arrow-down"></i> ดึงคอร์สที่ยังไม่มีจากเว็บ</button>' : ''}`}
+        ${MODE[key] ? `<button type="button" class="pa-li-pull" data-pull-courses><i class="fa-solid fa-cloud-arrow-down"></i> ดึง${key === 'bundles' ? 'แพ็คคอร์ส' : 'คอร์ส'}ที่ยังไม่มีจากเว็บ</button>` : ''}`}
       <p class="pa-li-tip">ผู้ปกครองเลือก "อื่น ๆ (พิมพ์เอง)" ได้เสมอ${key === 'noteChips' ? ' · ลบหมด = ไม่แสดงปุ่ม' : ''}</p>
     </div>`;
   }
@@ -501,12 +523,15 @@
       doneText: String(draft.doneText || '').trim(),
       bank: Object.fromEntries(Object.entries(draft.bank).map(([k, v]) => [k, String(v || '').trim()])),
       courses: draft.courseMode === 'custom' ? clean(draft.courses) : [],
+      bundles: draft.bundleMode === 'custom' ? clean(draft.bundles) : [],
+      showBundles: !!draft.showBundles,
       grades: clean(draft.grades),
       installments: clean(draft.installments),
       noteChips: clean(draft.noteChips),
       required: Object.fromEntries(FIELDS.map(([k, , lock]) => [k, lock ? true : draft.required[k] !== false]))
     };
     if (!out.bank.accountNo || !out.bank.accountName) { toast('⚠️ กรุณากรอกชื่อบัญชีและเลขที่บัญชี', 'warning'); return; }
+    if (draft.showBundles && draft.bundleMode === 'custom' && !out.bundles.length) { toast('⚠️ รายการแพ็คคอร์สว่าง — เพิ่มอย่างน้อย 1 แพ็ค หรือเลือก "ใช้แพ็คคอร์สที่เปิดขายบนเว็บอัตโนมัติ"', 'warning'); return; }
     if (draft.courseMode === 'custom' && !out.courses.length) { toast('⚠️ รายการคอร์สว่าง — เพิ่มอย่างน้อย 1 คอร์ส หรือเลือก "ใช้รายชื่อคอร์สบนเว็บอัตโนมัติ"', 'warning'); return; }
     if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังบันทึก...'; }
     const res = await db().savePaymentSettings(out);
@@ -554,10 +579,12 @@
     if (t.closest('#paSubList') && t.dataset.flt && t.dataset.flt !== 'q') { flt[t.dataset.flt] = t.value; renderList(); return; }
     if (!t.closest('#paSubSettings') || !draft) return;
     if (t.dataset.set === 'enabled') { draft.enabled = t.checked; setDirty(true); renderSettings(); return; }
+    if (t.dataset.set === 'showBundles') { draft.showBundles = t.checked; setDirty(true); renderSettings(); return; }
     if (t.dataset.req) { draft.required[t.dataset.req] = t.checked; setDirty(true); return; }
-    if (t.name === 'paCourseMode') {
-      draft.courseMode = t.value;
-      if (t.value === 'custom' && !draft.courses.filter(Boolean).length) draft.courses = siteCourses();
+    if (t.name === 'paCourseMode' || t.name === 'paBundleMode') {
+      const key = t.name === 'paBundleMode' ? 'bundles' : 'courses';
+      draft[MODE[key]] = t.value;
+      if (t.value === 'custom' && !draft[key].filter(Boolean).length) draft[key] = SITE[key]();
       setDirty(true); renderSettings(); return;
     }
     if (t.matches('[data-qr-file]') && t.files && t.files[0]) { uploadQr(t.files[0]); t.value = ''; }
@@ -622,10 +649,10 @@
         if (arr.includes(v)) { toast('มีรายการนี้อยู่แล้ว', 'warning'); return; }
         arr.push(v);
       } else if (t.hasAttribute('data-pull-courses')) {
-        const add = siteCourses().filter(x => !arr.includes(x));
-        if (!add.length) { toast('มีครบทุกคอร์สบนเว็บแล้ว', 'success'); return; }
+        const add = SITE[key]().filter(x => !arr.includes(x));
+        if (!add.length) { toast('มีครบทุกรายการบนเว็บแล้ว', 'success'); return; }
         arr.push(...add);
-        toast(`เพิ่ม ${add.length} คอร์สจากเว็บ`, 'success');
+        toast(`เพิ่ม ${add.length} รายการจากเว็บ`, 'success');
       } else return;
       setDirty(true);
       renderSettings();
@@ -637,6 +664,7 @@
       if (!confirm('คืนค่าตั้งต้นทั้งหมด (บัญชี, QR, รายการ, ช่องบังคับ)?\nยังไม่บันทึกจนกว่าจะกด "บันทึกการตั้งค่า"')) return;
       draft = JSON.parse(JSON.stringify(window.PAYMENT_DEFAULTS));
       draft.courseMode = 'auto';
+      draft.bundleMode = 'auto';
       setDirty(true); renderSettings(); return;
     }
     if (t.hasAttribute('data-set-save') && draft) { saveSettings(); }

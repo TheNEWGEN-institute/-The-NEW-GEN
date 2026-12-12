@@ -150,3 +150,49 @@ textarea.pm-in { resize: vertical; min-height: 92px; }
   .pm-nav-btns .pm-submit, .pm-nav-btns .pm-next, .pm-nav-btns .pm-back { width: 100%; }
   .pm-done { padding: 30px 18px; }
 }
+/* ---------- เลือกประเภทคอร์ส: คอร์สเรียนปกติ / แพ็คคอร์ส ---------- */
+.pm-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 4px; }
+.pm-seg-btn { font: inherit; display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 14px; min-height: 64px; border-radius: 16px; border: 1.5px solid var(--pm-line); background: #f6f8fd; color: var(--pm-navy); cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; }
+.pm-seg-btn > i { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 1.05rem; background: #fff; color: var(--pm-blue); box-shadow: 0 2px 8px rgba(11, 30, 63, .08); }
+.pm-seg-btn span { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.pm-seg-btn b { font-size: 1rem; }
+.pm-seg-btn small { font-size: .8rem; color: var(--pm-mute); font-weight: 500; }
+.pm-seg-btn:hover { border-color: #b9c6ee; }
+.pm-seg-btn.on { border-color: var(--pm-royal); background: #eef3ff; box-shadow: 0 0 0 4px rgba(42, 84, 214, .12); }
+.pm-seg-btn.on > i { background: linear-gradient(135deg, var(--pm-royal), var(--pm-blue)); color: #fff; }
+.pm-seg-btn[data-ctype="bundle"].on > i { background: linear-gradient(135deg, #ff6b85, #e11d48); }
+.pm-seg-hint { margin: 2px 0 0; font-size: .88rem; color: var(--pm-mute); }
+.pm-seg-hint i { color: var(--pm-royal); margin-right: 4px; }
+.pm-field.bad .pm-seg-btn:not(.on) { border-color: #fda4af; }
+@media (max-width: 420px) {
+  .pm-seg { gap: 8px; }
+  .pm-seg-btn { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 12px; }
+  .pm-seg-btn > i { width: 34px; height: 34px; font-size: .95rem; }
+  .pm-seg-btn b { font-size: .95rem; }
+}
+
+/* ---------- 2 ขั้นตอน + ปุ่ม "แจ้งชำระค่าเรียน" สีแดงเด่น (2026-12-12) ---------- */
+.pm-steps-2 li:last-child { flex: 0 1 auto; }
+.pm-steps-2 li:not(:last-child)::after { margin: 0 6px 0 4px; }
+.pm-next.pm-pay-cta { position: relative; overflow: hidden; font-size: 1.22rem; letter-spacing: .2px; min-height: 64px; border-radius: 18px;
+  background: linear-gradient(135deg, #ff4d6a 0%, #e11d48 55%, #be123c 100%); box-shadow: 0 16px 34px rgba(225, 29, 72, .38), inset 0 -3px 0 rgba(0, 0, 0, .12);
+  transition: transform .15s, box-shadow .15s; animation: pmCtaGlow 2.4s ease-in-out infinite; }
+.pm-pay-cta > i:first-child { font-size: 1.35rem; }
+.pm-pay-cta .pm-cta-arrow { transition: transform .2s; }
+.pm-pay-cta::before { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent); transform: skewX(-20deg); animation: pmCtaShine 3.2s ease-in-out infinite; pointer-events: none; }
+.pm-pay-cta:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(225, 29, 72, .45), inset 0 -3px 0 rgba(0, 0, 0, .12); }
+.pm-pay-cta:hover .pm-cta-arrow { transform: translateX(4px); }
+.pm-pay-cta:active { transform: translateY(0); }
+.pm-pay-cta:focus-visible { outline: 3px solid #fecdd3; outline-offset: 3px; }
+@keyframes pmCtaGlow { 0%, 100% { box-shadow: 0 16px 34px rgba(225, 29, 72, .38), inset 0 -3px 0 rgba(0, 0, 0, .12); } 50% { box-shadow: 0 16px 40px rgba(225, 29, 72, .55), 0 0 0 6px rgba(225, 29, 72, .12), inset 0 -3px 0 rgba(0, 0, 0, .12); } }
+@keyframes pmCtaShine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .pm-next.pm-pay-cta, .pm-pay-cta::before { animation: none; } }
+.pm-num i { font-size: 1rem; }
+@media (max-width: 720px) {
+  .pm-steps-2 li { flex: 1 1 0; }
+  .pm-next.pm-pay-cta { font-size: 1.12rem; min-height: 60px; padding: 14px 18px; }
+}
+/* กันคำตกบรรทัด */
+.pm-nw { white-space: nowrap; }
+#pmDesc, .pm-qr-note, .pm-tips li, .pm-seg-hint, .pm-done-txt { text-wrap: pretty; }
+#pmDesc { text-wrap: balance; }

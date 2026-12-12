@@ -236,3 +236,17 @@ body.pa-lock { overflow: hidden; }
   .pa-qr-edit small { flex-basis: 100%; }
   .pa-req-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* แพ็คคอร์ส + ตัวแก้รายการบนมือถือ (2026-12-12) */
+.pa-pack { display: inline-block; font-size: .7rem; font-weight: 800; color: #be123c; background: #fff1f3; border: 1px solid #fecdd3; border-radius: 6px; padding: 0 6px; margin-right: 2px; vertical-align: 1px; white-space: nowrap; }
+.pa-set-grid-4 { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.pa-list-card.is-off .pa-mode, .pa-list-card.is-off .pa-li-list, .pa-list-card.is-off .pa-li-add, .pa-list-card.is-off .pa-li-pull, .pa-list-card.is-off .pa-li-tip { opacity: .45; pointer-events: none; }
+.pa-switch-sm { margin: 2px 0 10px; font-size: .86rem; }
+.pa-li-list li input[type="text"] { min-width: 0; flex: 1 1 auto; }
+@media (max-width: 640px) {
+  .pa-set-grid-4 { grid-template-columns: 1fr; }
+  .pa-li-list li { flex-wrap: wrap; }
+  .pa-li-list li input[type="text"] { flex: 1 1 calc(100% - 30px); }
+  .pa-li-list li button { flex: 0 0 auto; }
+  .pa-li-list li button[data-mv="-1"] { margin-left: 28px; }
+}

@@ -610,7 +610,9 @@ const PAYMENT_DEFAULTS = {
     qrImage: 'assets/images/payment-qr.png',
     qrNote: 'สแกนจ่ายผ่านแอปธนาคารได้ทุกธนาคาร (พร้อมเพย์)'
   },
-  courses: [], // ว่าง = ใช้รายชื่อคอร์สบนเว็บ
+  courses: [], // ว่าง = ใช้รายชื่อคอร์สบนเว็บ (แยกหมวดตามระดับชั้น)
+  bundles: [], // ว่าง = ใช้แพ็คคอร์สที่เปิดขายบนเว็บ
+  showBundles: true, // แสดงตัวเลือก "แพ็คคอร์ส" ในหน้าแจ้งชำระ
   grades: ['ป.4', 'ป.5', 'ป.6', 'ม.1', 'ม.2', 'ม.3', 'ม.4', 'ม.5', 'ม.6'],
   installments: ['ชำระเต็มจำนวน', 'งวดที่ 1', 'งวดที่ 2', 'งวดที่ 3'],
   noteChips: ['ชำระงวดที่ 2', 'ชำระส่วนที่เหลือ', 'ชำระรวมพี่น้อง', 'ชำระค่าเอกสาร'],
@@ -1240,6 +1242,8 @@ const NewGenDB = {
       desc: s.desc || D.desc,
       bank: { ...D.bank, ...Object.fromEntries(Object.entries(s.bank || {}).filter(([, v]) => v)) },
       courses: list(s.courses, D.courses),
+      bundles: list(s.bundles, D.bundles),
+      showBundles: s.showBundles !== false,
       grades: list(s.grades, D.grades),
       installments: list(s.installments, D.installments),
       noteChips: list(s.noteChips, D.noteChips),

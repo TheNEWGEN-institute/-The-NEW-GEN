@@ -1,15 +1,11 @@
 /* ===================================================================
-   DEMO หน้าตาหลังบ้านใหม่ — เปิดด้วย admin.html?adm=1 | 2 | 3  (ไม่ใส่ = หน้าตาเดิม ไม่เปลี่ยนอะไร)
-   1 = กรมท่าคลาสสิก  2 = ขาวมินิมอล  3 = แถบไอคอน
-   เมนูจัดเป็น 5 หมวด พับได้ + ค้นหาเมนู + หน้า "ภาพรวม" + มือถือ/iPad ใช้เมนูเลื่อนจากด้านข้าง
+   หน้าตาหลังบ้าน "กรมท่าคลาสสิก" (เจ้าของเลือก 2026-12-12) — คู่กับ assets/css/admin-look.css
+   เมนูจัดเป็น 5 หมวด พับได้ + ค้นหาเมนู + หน้า "ภาพรวม" + มือถือ/iPad ใช้เมนูเลื่อนจากด้านซ้าย
    ใช้ปุ่มเมนูเดิมทั้งหมด (ย้ายตำแหน่งเท่านั้น) → ทุกเมนูกดใช้งานได้จริงเหมือนเดิม
    =================================================================== */
 (function () {
   'use strict';
-  const MODES = { 1: 'กรมท่าคลาสสิก', 2: 'ขาวมินิมอล', 3: 'แถบไอคอน' };
-  const urlMode = new URLSearchParams(location.search).get('adm');
-  let mode = MODES[urlMode] ? Number(urlMode) : 0;
-  if (!mode) return;
+  const mode = 1;
 
   const esc = s => String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const $ = id => document.getElementById(id);
@@ -27,8 +23,7 @@
     ['money', 'นักเรียน & การเงิน', 'fa-user-graduate', [
       ['enrollments', 'ผู้สมัครเรียน', 'fa-users-rectangle'],
       ['payments', 'แจ้งชำระเงิน', 'fa-wallet'],
-      ['analytics', 'สถิติการสมัคร & รายได้', 'fa-chart-column'],
-      ['people', 'นักเรียน & ติวเตอร์ (เช็คชื่อ)', 'fa-id-card-clip']]],
+      ['analytics', 'สถิติการสมัคร & รายได้', 'fa-chart-column']]],
     ['course', 'คอร์ส & ตารางเรียน', 'fa-book-open', [
       ['courses', 'คอร์สเรียน', 'fa-graduation-cap'],
       ['bundles', 'แพ็คคอร์สเรียน', 'fa-boxes-stacked'],
@@ -45,7 +40,7 @@
       ['system', 'ตั้งค่า & สำรองข้อมูล', 'fa-sliders'],
       ['security', 'เปลี่ยนรหัสผ่าน', 'fa-key']]]
   ];
-  const RAIL = { overview: 'ภาพรวม', money: 'นักเรียน', course: 'คอร์ส', content: 'หน้าเว็บ', system: 'ระบบ' }; // ชื่อสั้นบนแถบไอคอน (แบบ 3)
+
   const groupOf = key => (GROUPS.find(g => g[3].some(i => i[0] === key)) || GROUPS[0]);
   const itemOf = key => { for (const g of GROUPS) for (const i of g[3]) if (i[0] === key) return i; return null; };
 
@@ -53,7 +48,7 @@
   let open = {};
   try { open = JSON.parse(localStorage.getItem(OPEN_KEY) || '{}') || {}; } catch (e) { open = {}; }
   const saveOpen = () => { try { localStorage.setItem(OPEN_KEY, JSON.stringify(open)); } catch (e) {} };
-  let railGroup = 'overview'; // แบบ 3: หมวดที่เลือกอยู่
+
   let currentTab = 'overview';
   let buttons = {};           // tabKey → ปุ่มเมนู (ปุ่มเดิมของหน้า + ปุ่มที่สร้างใหม่)
 
@@ -124,17 +119,12 @@
     const park = document.createDocumentFragment();
     Object.values(buttons).forEach(b => park.appendChild(b));
     const search = `<label class="adm-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="admSearch" placeholder="ค้นหาเมนู เช่น สลิป, ตาราง" autocomplete="off"></label>`;
-    if (mode === 3) {
-      nav.innerHTML = `<div class="adm-rail">${GROUPS.map(([k, t, ic]) => `<button type="button" class="adm-rail-btn ${railGroup === k ? 'on' : ''}" data-rail="${k}" title="${esc(t)}"><i class="fa-solid ${ic}"></i><span>${esc(RAIL[k] || t)}</span></button>`).join('')}</div>
-        <div class="adm-panel">${search}${GROUPS.map(([k, t]) => `<div class="adm-group ${railGroup === k ? 'open' : ''}" data-group="${k}"><div class="adm-panel-title">${esc(t)}</div><div class="adm-items" data-items="${k}"></div></div>`).join('')}</div>`;
-    } else {
-      nav.innerHTML = search + GROUPS.map(([k, t, ic]) => {
-        const isOpen = k === 'overview' || open[k] !== false;
-        return `<div class="adm-group ${isOpen ? 'open' : ''} ${k === 'overview' ? 'adm-solo' : ''}" data-group="${k}">
-          ${k === 'overview' ? '' : `<button type="button" class="adm-group-h" data-toggle="${k}" aria-expanded="${isOpen}"><i class="fa-solid ${ic}"></i><span>${esc(t)}</span><i class="fa-solid fa-chevron-down adm-chev"></i></button>`}
-          <div class="adm-items" data-items="${k}"></div></div>`;
-      }).join('');
-    }
+    nav.innerHTML = search + GROUPS.map(([k, t, ic]) => {
+      const isOpen = k === 'overview' || open[k] !== false;
+      return `<div class="adm-group ${isOpen ? 'open' : ''} ${k === 'overview' ? 'adm-solo' : ''}" data-group="${k}">
+        ${k === 'overview' ? '' : `<button type="button" class="adm-group-h" data-toggle="${k}" aria-expanded="${isOpen}"><i class="fa-solid ${ic}"></i><span>${esc(t)}</span><i class="fa-solid fa-chevron-down adm-chev"></i></button>`}
+        <div class="adm-items" data-items="${k}"></div></div>`;
+    }).join('');
     GROUPS.forEach(([k, , , items]) => {
       const box = nav.querySelector(`[data-items="${k}"]`);
       items.forEach(([key]) => box.appendChild(buttons[key]));
@@ -144,7 +134,7 @@
     foot.className = 'adm-foot';
     foot.innerHTML = `<span class="adm-ava"><i class="fa-solid fa-user-shield"></i></span><div><b>ผู้ดูแลระบบ</b><small><i class="fa-solid fa-circle"></i> ออนไลน์</small></div>
       <button type="button" class="adm-foot-out" onclick="logoutAdmin()" title="ออกจากระบบ"><i class="fa-solid fa-right-from-bracket"></i></button>`;
-    (mode === 3 ? nav.querySelector('.adm-panel') : nav).appendChild(foot);
+    nav.appendChild(foot);
     markActive(currentTab);
   }
 
@@ -156,9 +146,7 @@
     const it = itemOf(k);
     if ($('admCrumbGroup')) { $('admCrumbGroup').textContent = g[1]; $('admCrumbTitle').textContent = it ? it[1] : ''; }
     const grp = document.querySelector(`.adm-group[data-group="${g[0]}"]`);
-    if (mode === 3) {
-      if (railGroup !== g[0]) { railGroup = g[0]; document.querySelectorAll('.adm-rail-btn').forEach(b => b.classList.toggle('on', b.dataset.rail === railGroup)); document.querySelectorAll('.adm-panel .adm-group').forEach(x => x.classList.toggle('open', x.dataset.group === railGroup)); }
-    } else if (grp && !grp.classList.contains('open')) { grp.classList.add('open'); open[g[0]] = true; saveOpen(); }
+    if (grp && !grp.classList.contains('open')) { grp.classList.add('open'); open[g[0]] = true; saveOpen(); }
   }
 
   /* ---------- หน้า "ภาพรวม" ---------- */
@@ -210,52 +198,28 @@
         <div class="admin-table-card adm-ov-card">
           <h3><i class="fa-solid fa-bolt"></i> ทางลัด</h3>
           <div class="adm-quicks">
-            ${quick('payments', 'fa-receipt', 'ตรวจสลิปแจ้งชำระ')}
+            ${quick('payments', 'fa-receipt', 'ตรวจสลิป')}
             ${quick('courses', 'fa-plus', 'เพิ่ม / แก้คอร์ส')}
             ${quick('schedule', 'fa-calendar-days', 'แก้ตารางเรียน')}
             ${quick('home', 'fa-bullhorn', 'แคมเปญหน้าแรก')}
-            ${quick('', 'fa-user-check', 'หน้าเช็คชื่อติวเตอร์', 'staff.html')}
+
             ${quick('', 'fa-globe', 'ดูหน้าเว็บจริง', 'index.html')}
           </div>
         </div>
       </div>`;
   }
 
-  /* ---------- แถบเลือก demo (ลอยมุมล่าง) ---------- */
-  function buildSwitcher() {
-    const bar = document.createElement('div');
-    bar.className = 'adm-demo-bar';
-    bar.innerHTML = `<span><i class="fa-solid fa-palette"></i> Demo หลังบ้าน</span>${Object.entries(MODES).map(([k, t]) => `<button type="button" data-mode="${k}" class="${Number(k) === mode ? 'on' : ''}">${k}. ${t}</button>`).join('')}<a href="admin.html" title="กลับไปหน้าตาเดิม">แบบเดิม</a>`;
-    document.body.appendChild(bar);
-  }
-  function setMode(m) {
-    mode = m;
-    document.documentElement.setAttribute('data-adm', m);
-    const u = new URL(location.href); u.searchParams.set('adm', m); history.replaceState(null, '', u);
-    document.querySelectorAll('.adm-demo-bar [data-mode]').forEach(b => b.classList.toggle('on', Number(b.dataset.mode) === m));
-    railGroup = groupOf(currentTab)[0];
-    renderNav();
-  }
-
   /* ---------- เหตุการณ์ ---------- */
   const closeDrawer = () => document.body.classList.remove('adm-drawer-open');
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-toggle], [data-rail], [data-go], [data-mode], [data-adm-burger], [data-adm-close], .adm-nav .admin-nav-item');
+    const t = e.target.closest('[data-toggle], [data-go], [data-adm-burger], [data-adm-close], .adm-nav .admin-nav-item');
     if (!t) return;
     if (t.dataset.toggle) {
       const g = t.closest('.adm-group'); const isOpen = g.classList.toggle('open');
       t.setAttribute('aria-expanded', isOpen); open[t.dataset.toggle] = isOpen; saveOpen(); return;
     }
-    if (t.dataset.rail) {
-      railGroup = t.dataset.rail;
-      document.querySelectorAll('.adm-rail-btn').forEach(b => b.classList.toggle('on', b.dataset.rail === railGroup));
-      document.querySelectorAll('.adm-panel .adm-group').forEach(x => x.classList.toggle('open', x.dataset.group === railGroup));
-      const items = GROUPS.find(g => g[0] === railGroup)[3];
-      if (items.length === 1) window.switchAdminTab(items[0][0], buttons[items[0][0]]);
-      return;
-    }
     if (t.dataset.go) { window.switchAdminTab(t.dataset.go); return; }
-    if (t.dataset.mode) { setMode(Number(t.dataset.mode)); return; }
+
     if (t.hasAttribute('data-adm-burger')) { document.body.classList.toggle('adm-drawer-open'); return; }
     if (t.hasAttribute('data-adm-close')) { closeDrawer(); return; }
     if (t.classList.contains('admin-nav-item')) closeDrawer(); // เลือกเมนูบนมือถือ → ปิดเมนู
@@ -275,6 +239,97 @@
     nav.querySelectorAll('.adm-group').forEach(g => g.classList.toggle('adm-nohit', !!q && !g.querySelector('.admin-nav-item:not(.adm-hide)')));
   });
 
+  /* ---------- ตาราง → การ์ดบน iPad/มือถือ + กันบรรทัดตก ----------
+     ใส่ data-role / data-l ให้ช่องตาราง (CSS ใช้แสดงเป็นการ์ดเมื่อจอแคบ) และให้ป้ายสั้น ๆ อยู่บรรทัดเดียว */
+  const clean = s => String(s || '').replace(/\s+/g, ' ').trim();
+  const roleOf = s => (/^(#|ลำดับ|เรียง|เลื่อนตำแหน่ง)$/.test(s) ? 'order' : /^(รูป|ภาพ)/.test(s) ? 'thumb' : /จัดการ/.test(s) ? 'actions' : 'field');
+  function prepTable(table) {
+    const ths = [...table.querySelectorAll('thead th')];
+    if (!ths.length || !table.tBodies[0]) return;
+    table.classList.add('adm-cardify');
+    const labels = ths.map(th => clean(th.textContent));
+    const roles = labels.map(roleOf);
+    const ti = labels.findIndex((l, i) => roles[i] === 'field' && /ชื่อ|ข้อมูลนักเรียน|หัวข้อ/.test(l));
+    if (ti >= 0) roles[ti] = 'title';
+    [...table.tBodies[0].rows].forEach(tr => {
+      let col = 0;
+      [...tr.cells].forEach(td => {
+        if (td.colSpan > 1 || tr.cells.length === 1) { td.dataset.role = 'full'; col += td.colSpan; return; }
+        td.dataset.role = roles[col] || 'field';
+        td.dataset.l = labels[col] || '';
+        col++;
+      });
+    });
+  }
+  const RANGE = /([ปม])\.\s?(\d+)\s*-\s*([ปม])\.\s?(\d+)/g; // "ป.4 - ป.5" → ไม่ตัดกลางวงเล็บ
+  const HAS_RANGE = /([ปม])\.\s?(\d+)\s*-\s*([ปม])\.\s?(\d+)/;
+  function polish(scope) {
+    scope.querySelectorAll('.admin-tab-pane:not(#tab-payments) .admin-data-table').forEach(prepTable);
+    scope.querySelectorAll('.admin-data-table td *, .cap-percent-pill, .admin-subtab-btn, .badge, .enroll-stat-label').forEach(el => {
+      if (el.classList.contains('adm-nw') || el.children.length > 3) return;
+      const s = clean(el.textContent);
+      if (s && s.length <= 24) el.classList.add('adm-nw');
+    });
+    const tw = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, { acceptNode: n => (HAS_RANGE.test(n.nodeValue) && !n.parentElement.closest('select, option, textarea, script, style, input') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
+    const hits = []; let n;
+    while ((n = tw.nextNode())) hits.push(n);
+    hits.forEach(x => { x.nodeValue = x.nodeValue.replace(RANGE, '$1.$2 - $3.$4'); });
+  }
+  // การ์ด: ชื่ออยู่แถวเดียวกับลำดับ/รูป ส่วนข้อมูลอื่นขึ้นแถวถัดไป → วัดความกว้างช่องหน้าชื่อจริง
+  const cardMq = window.matchMedia('(max-width: 1100px)');
+  function sizeCards(scope) {
+    if (!cardMq.matches) return;
+    scope.querySelectorAll('.admin-tab-pane.active table.adm-cardify').forEach(table => {
+      const tr = [...table.tBodies[0].rows].find(r => r.offsetParent && r.querySelector('td[data-role="title"]'));
+      if (!tr) return;
+      const tdT = tr.querySelector('td[data-role="title"]');
+      let w = 0;
+      for (const td of tr.cells) { if (td === tdT) break; w += td.getBoundingClientRect().width + 22; }
+      // ช่องหน้าชื่อกว้างเกินครึ่งการ์ด (เช่น ติวเตอร์บนมือถือ) → ให้ชื่อขึ้นบรรทัดใหม่เต็มแถว
+      table.style.setProperty('--lead', (w > tr.clientWidth * 0.45 ? 0 : Math.ceil(w)) + 'px');
+    });
+  }
+  function watchContent() {
+    const main = document.querySelector('.admin-main-area');
+    if (!main) return;
+    let t = null;
+    const run = () => { clearTimeout(t); t = setTimeout(() => { polish(main); sizeCards(main); }, 120); };
+    new MutationObserver(run).observe(main, { childList: true, subtree: true });
+    window.addEventListener('resize', run);
+    document.addEventListener('click', e => { if (e.target.closest('.adm-nav, .admin-subtab-btn')) setTimeout(run, 60); });
+    polish(main);
+    sizeCards(main);
+  }
+
+  /* ---------- แถบบันทึกติดล่างจอ + เตือน "ยังไม่ได้บันทึก" (หน้าที่ปุ่มบันทึกอยู่บนสุด) ---------- */
+  const SAVEBARS = [
+    ['#subtabHomeGeneral', '#tab-home > .admin-pane-header .btn-primary', 'บันทึกข้อความหน้าแรก'],
+    ['#tab-about', '#tab-about > .admin-pane-header .btn-primary', 'บันทึกข้อมูลเกี่ยวกับเรา'],
+    ['#tab-contact', '#tab-contact > .admin-pane-header .btn-primary', 'บันทึกข้อมูลติดต่อ']
+  ];
+  let unsaved = false;
+  function buildSaveBars() {
+    SAVEBARS.forEach(([hostSel, btnSel, label]) => {
+      const host = document.querySelector(hostSel);
+      const orig = document.querySelector(btnSel);
+      if (!host || !orig) return;
+      orig.classList.add('adm-moved-save');
+      const old = host.querySelector('.admin-contact-editor-grid > div[style*="grid-column"]'); // ปุ่มบันทึกล่างเดิมของหน้าติดต่อ
+      if (old) old.remove();
+      const bar = document.createElement('div');
+      bar.className = 'faq-admin-savebar adm-savebar';
+      bar.innerHTML = `<span class="faq-admin-dirty" hidden><i class="fa-solid fa-circle-exclamation"></i> มีการแก้ไขที่ยังไม่ได้บันทึก</span>
+        <button type="button" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> ${esc(label)}</button>`;
+      host.appendChild(bar);
+      const note = bar.querySelector('.faq-admin-dirty');
+      const mark = e => { if (e.target.closest('.adm-savebar')) return; note.hidden = false; unsaved = true; };
+      host.addEventListener('input', mark);
+      host.addEventListener('change', mark);
+      bar.querySelector('button').addEventListener('click', () => { orig.click(); note.hidden = true; unsaved = !!document.querySelector('.adm-savebar .faq-admin-dirty:not([hidden])'); });
+    });
+    window.addEventListener('beforeunload', e => { if (unsaved) { e.preventDefault(); e.returnValue = ''; } });
+  }
+
   /* ---------- เริ่ม ---------- */
   function start() {
     if (typeof window.switchAdminTab !== 'function') return;
@@ -282,7 +337,8 @@
     if (!buildShell()) return;
     buildOverview();
     renderNav();
-    buildSwitcher();
+    buildSaveBars();
+    watchContent();
     // ทุกครั้งที่เปลี่ยนเมนู → อัปเดตแถบบน/เมนูที่เลือก
     const orig = window.switchAdminTab;
     window.switchAdminTab = function (key, btn) {
