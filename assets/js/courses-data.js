@@ -599,6 +599,26 @@ const DEFAULT_ENROLLMENT_CONFIG = {
   }
 };
 
+// ค่าตั้งต้นของหน้าแจ้งชำระค่าเรียน (หลังบ้านเมนู "แจ้งชำระเงิน" แก้ทับได้ทุกค่า)
+const PAYMENT_DEFAULTS = {
+  enabled: true,
+  desc: 'สแกน QR หรือโอนเข้าบัญชีสถาบัน แล้วกรอกข้อมูลพร้อมแนบสลิป เจ้าหน้าที่จะตรวจสอบและยืนยันให้ครับ',
+  bank: {
+    bankName: 'ธนาคารกสิกรไทย',
+    accountName: 'วรวรรธน์ เดชบุญ',
+    accountNo: '123-8-72644-8',
+    qrImage: 'assets/images/payment-qr.png',
+    qrNote: 'สแกนจ่ายผ่านแอปธนาคารได้ทุกธนาคาร (พร้อมเพย์)'
+  },
+  courses: [], // ว่าง = ใช้รายชื่อคอร์สบนเว็บ
+  grades: ['ป.4', 'ป.5', 'ป.6', 'ม.1', 'ม.2', 'ม.3', 'ม.4', 'ม.5', 'ม.6'],
+  installments: ['ชำระเต็มจำนวน', 'งวดที่ 1', 'งวดที่ 2', 'งวดที่ 3'],
+  noteChips: ['ชำระงวดที่ 2', 'ชำระส่วนที่เหลือ', 'ชำระรวมพี่น้อง', 'ชำระค่าเอกสาร'],
+  required: { studentName: true, nickname: true, grade: true, school: true, phone: true, course: true, installment: true, amount: true, paidDate: true, paidTime: true, slip: true, note: true },
+  doneText: 'เจ้าหน้าที่จะตรวจสอบและยืนยันการชำระภายใน 24 ชั่วโมง หากมีข้อสงสัยทัก LINE สถาบันได้เลยครับ'
+};
+if (typeof window !== 'undefined') window.PAYMENT_DEFAULTS = PAYMENT_DEFAULTS;
+
 const SUPABASE_KEY_MAPPING = {
   courses: 'newgen_courses',
   tutors: 'newgen_tutors',
@@ -616,7 +636,8 @@ const SUPABASE_KEY_MAPPING = {
   popupCampaign: 'newgen_popup_campaign',
   bundles: 'newgen_bundles',
   faq: 'newgen_faq',
-  schedule: 'newgen_schedule'
+  schedule: 'newgen_schedule',
+  payment: 'newgen_payment'
 };
 
 // เรียกฟังก์ชันใน Supabase (RPC) ด้วยสิทธิ์ของคนที่ล็อกอินอยู่ (ไม่ล็อกอิน = สิทธิ์สาธารณะ)
@@ -778,6 +799,9 @@ const NewGenDB = {
         if (key === 'schedule' && typeof window !== 'undefined') {
           window.scheduleData = val;
         }
+        if (key === 'payment' && typeof window !== 'undefined') {
+          window.paymentData = val;
+        }
       });
 
       // Update UI components across all active pages
@@ -857,6 +881,25 @@ const NewGenDB = {
       console.warn('[Supabase] Student image upload error:', err);
     }
     return null;
+  },
+
+  // สลิปแจ้งชำระเงิน → bucket ส่วนตัว "payment-slips" (อัปโหลดได้ แต่เปิดดูได้เฉพาะแอดมิน)
+  // คืนค่า "private:payment-slips/slip-<เวลา>-<สุ่ม 24 ตัว>.jpg" (รูปแบบชื่อนี้ตรวจซ้ำฝั่ง Supabase)
+  uploadPaymentSlip: async (blob) => {
+    const rand = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+    const ext = /png/.test(blob.type) ? 'png' : (/webp/.test(blob.type) ? 'webp' : 'jpg');
+    const name = `slip-${Date.now()}-${rand}.${ext}`;
+    const res = await fetch(`${SUPABASE_CONFIG.url}/storage/v1/object/payment-slips/${name}`, {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_CONFIG.anonKey, 'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}`, 'Content-Type': blob.type || 'image/jpeg' },
+      body: blob
+    });
+    if (!res.ok) {
+      const err = new Error(`upload slip failed (HTTP ${res.status})`);
+      err.status = res.status;
+      throw err;
+    }
+    return `private:payment-slips/${name}`;
   },
 
   // แปลงรูปที่นักเรียนแนบเป็นลิงก์ที่เปิดดูได้ (รูปส่วนตัว = ลิงก์ชั่วคราว 1 ชั่วโมง สำหรับแอดมิน)
@@ -1175,6 +1218,39 @@ const NewGenDB = {
     }
     if (typeof window !== 'undefined') window.scheduleData = schedule;
     return NewGenDB.saveToSupabase('schedule', schedule);
+  },
+
+  // หน้าแจ้งชำระค่าเรียน (payment.html) — ค่าที่แอดมินบันทึก (app_data key 'payment')
+  getPaymentSettings: () => {
+    const ok = d => d && typeof d === 'object' && !Array.isArray(d);
+    if (typeof window !== 'undefined' && ok(window.paymentData)) return window.paymentData;
+    try {
+      const data = JSON.parse(localStorage.getItem('newgen_payment') || 'null');
+      if (ok(data)) return data;
+    } catch (e) {}
+    return {};
+  },
+  // ค่าที่ใช้จริง = ค่าที่บันทึกไว้ ทับค่าตั้งต้น (ช่องว่าง = ใช้ค่าตั้งต้น) · ชื่อนักเรียนและสลิปบังคับเสมอ
+  getPaymentConfig: () => {
+    const D = PAYMENT_DEFAULTS;
+    const s = NewGenDB.getPaymentSettings();
+    const list = (v, d) => (Array.isArray(v) ? v.map(x => String(x || '').trim()).filter(Boolean) : d);
+    return {
+      enabled: s.enabled !== false,
+      desc: s.desc || D.desc,
+      bank: { ...D.bank, ...Object.fromEntries(Object.entries(s.bank || {}).filter(([, v]) => v)) },
+      courses: list(s.courses, D.courses),
+      grades: list(s.grades, D.grades),
+      installments: list(s.installments, D.installments),
+      noteChips: list(s.noteChips, D.noteChips),
+      required: { ...D.required, ...(s.required || {}), slip: true, studentName: true },
+      doneText: s.doneText || D.doneText
+    };
+  },
+  savePaymentSettings: (settings) => {
+    try { localStorage.setItem('newgen_payment', JSON.stringify(settings)); } catch (e) {}
+    if (typeof window !== 'undefined') window.paymentData = settings;
+    return NewGenDB.saveToSupabase('payment', settings);
   },
 
   // Categories (ระดับชั้น)
@@ -1614,6 +1690,7 @@ const NewGenDB = {
     localStorage.removeItem('newgen_whyus');
     localStorage.removeItem('newgen_faq');
     localStorage.removeItem('newgen_schedule');
+    localStorage.removeItem('newgen_payment');
     localStorage.removeItem('newgen_home');
     localStorage.removeItem('newgen_about');
   }

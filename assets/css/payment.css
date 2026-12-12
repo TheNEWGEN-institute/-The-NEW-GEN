@@ -1,0 +1,152 @@
+/* ===================================================================
+   หน้าแจ้งชำระค่าเรียน (payment.html) — ใช้กับ assets/js/payment.js
+   โทน Royal Blue: กรมท่า #0b1e3f · น้ำเงิน #1d3fae/#2a54d6 · ชมพู #f43f5e
+   =================================================================== */
+.pm-root { --pm-navy: #0b1e3f; --pm-blue: #1d3fae; --pm-royal: #2a54d6; --pm-pink: #f43f5e; --pm-line: #e2e8f5; --pm-mute: #64748b;
+  font-family: 'Prompt', sans-serif; color: var(--pm-navy); margin: 0 auto 40px; max-width: 1160px; }
+.pm-root *, .pm-root *::before, .pm-root *::after { box-sizing: border-box; }
+/* เลื่อนไปขั้นถัดไป/หน้าส่งสำเร็จ: เว้นที่ให้แถบเมนูด้านบน (ไม่บังหัวข้อ) */
+.pm-root, .pm-root .pm-field, .pm-root .pm-send-err, .pm-root .pm-err-consent { scroll-margin-top: 110px; }
+.pm-card { background: #fff; border-radius: 26px; box-shadow: 0 24px 60px rgba(11, 30, 63, .08); border: 1px solid rgba(11, 30, 63, .05); padding: 30px; }
+
+/* ---------- หัวข้อส่วน ---------- */
+.pm-sec-h { display: flex; align-items: center; gap: 14px; margin: 6px 0 18px; }
+.pm-sec-h + .pm-grid, .pm-sec-h + .pm-bank { margin-top: 0; }
+.pm-form .pm-sec-h:not(:first-child) { margin-top: 30px; padding-top: 26px; border-top: 1px dashed var(--pm-line); }
+.pm-num { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--pm-royal), var(--pm-blue)); box-shadow: 0 8px 18px rgba(42, 84, 214, .3); }
+.pm-num:empty { display: none; }
+.pm-sec-h h3 { margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--pm-navy); }
+.pm-sec-h p { margin: 2px 0 0; font-size: .9rem; color: var(--pm-mute); }
+
+/* ---------- ช่องกรอก ---------- */
+.pm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.pm-span { grid-column: 1 / -1; }
+.pm-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.pm-label { font-size: .95rem; font-weight: 700; color: var(--pm-navy); }
+.pm-req { color: var(--pm-pink); font-weight: 800; }
+.pm-opt { font-weight: 500; color: var(--pm-mute); font-size: .82rem; }
+.pm-in { width: 100%; font: inherit; font-size: 1rem; color: var(--pm-navy); background: #f6f8fd; border: 1.5px solid var(--pm-line); border-radius: 14px; padding: 12px 14px; min-height: 50px; transition: border-color .15s, box-shadow .15s, background .15s; }
+.pm-in:focus { outline: none; border-color: var(--pm-royal); background: #fff; box-shadow: 0 0 0 4px rgba(42, 84, 214, .12); }
+select.pm-in { appearance: none; -webkit-appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%230b1e3f' stroke-width='2' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+textarea.pm-in { resize: vertical; min-height: 92px; }
+.pm-other { margin-top: 2px; }
+.pm-hint { color: var(--pm-mute); font-size: .82rem; }
+.pm-err { font-style: normal; color: #be123c; font-size: .85rem; font-weight: 600; }
+.pm-err:empty { display: none; }
+.pm-field.bad .pm-in, .pm-field.bad .pm-drop { border-color: #f43f5e; background: #fff5f7; }
+
+.pm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pm-chip { font: inherit; font-size: .88rem; font-weight: 600; color: var(--pm-blue); background: #eef2ff; border: 1px solid #d6defb; border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+.pm-chip:hover { background: #e0e7ff; }
+
+/* สลิป */
+.pm-drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; min-height: 170px; padding: 20px; border: 2px dashed #c7d2f0; border-radius: 18px; background: #f6f8fd; color: var(--pm-mute); cursor: pointer; }
+.pm-drop:hover { border-color: var(--pm-royal); }
+.pm-drop b { color: var(--pm-navy); font-size: 1.02rem; }
+.pm-drop small { font-size: .82rem; }
+.pm-drop-ic { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; color: #fff; background: linear-gradient(135deg, var(--pm-royal), var(--pm-blue)); }
+.pm-file { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.pm-drop.has { min-height: 0; padding: 14px; border-style: solid; border-color: #86efac; background: #f0fdf4; }
+.pm-drop.has img { max-height: 260px; max-width: 100%; border-radius: 12px; box-shadow: 0 8px 22px rgba(0, 0, 0, .12); }
+.pm-drop-name { color: #15803d; font-weight: 700; font-size: .9rem; word-break: break-all; }
+.pm-drop-x { position: relative; z-index: 2; font: inherit; font-size: .85rem; font-weight: 600; border: 1px solid #bbf7d0; background: #fff; color: #15803d; border-radius: 99px; padding: 5px 14px; cursor: pointer; }
+
+.pm-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; font-size: .92rem; color: #334155; cursor: pointer; }
+.pm-consent input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--pm-royal); flex: none; }
+.pm-err-consent { display: block; margin-top: 4px; }
+
+.pm-submit, .pm-next, .pm-line { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: inherit; font-size: 1.08rem; font-weight: 800; color: #fff; border: 0; border-radius: 16px; padding: 15px 28px; cursor: pointer; text-decoration: none;
+  background: linear-gradient(135deg, #ff6b85, #e11d48); box-shadow: 0 14px 30px rgba(225, 29, 72, .3); }
+.pm-submit { width: 100%; margin-top: 26px; min-height: 58px; }
+.pm-next { background: linear-gradient(135deg, var(--pm-royal), var(--pm-blue)); box-shadow: 0 14px 30px rgba(42, 84, 214, .3); }
+.pm-back { font: inherit; font-size: 1rem; font-weight: 700; color: var(--pm-navy); background: #fff; border: 1.5px solid var(--pm-line); border-radius: 16px; padding: 13px 22px; cursor: pointer; }
+.pm-line { background: #06c755; box-shadow: 0 14px 30px rgba(6, 199, 85, .25); }
+
+/* ---------- การ์ดบัญชี ---------- */
+.pm-bank { display: grid; gap: 22px; border-radius: 24px; color: #fff; padding: 26px; position: relative; overflow: hidden;
+  background: radial-gradient(80% 60% at 100% 0%, rgba(244, 63, 94, .35), transparent 60%), linear-gradient(150deg, #0b1e3f 0%, #10295a 55%, #1d3fae 100%); box-shadow: 0 26px 60px rgba(11, 30, 63, .25); }
+.pm-bank::after { content: ''; position: absolute; right: -80px; bottom: -110px; width: 260px; height: 260px; border-radius: 50%; border: 40px solid rgba(255, 255, 255, .05); pointer-events: none; }
+.pm-bank-qr { display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative; z-index: 1; }
+.pm-qr-box { background: #fff; border-radius: 20px; padding: 14px 14px 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 14px 36px rgba(0, 0, 0, .25); }
+.pm-qr-box img { width: 220px; height: 220px; display: block; image-rendering: auto; }
+.pm-pp { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1rem; color: #fff; background: #12375f; border-radius: 6px; padding: 2px 10px; letter-spacing: .3px; }
+.pm-pp b { color: #7dd3fc; }
+.pm-qr-note { margin: 0; font-size: .85rem; color: #c9d7ff; text-align: center; }
+.pm-qr-save { font-size: .85rem; font-weight: 700; color: #fff; text-decoration: none; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25); padding: 6px 14px; border-radius: 99px; }
+.pm-bank-info { position: relative; z-index: 1; }
+.pm-bank-name { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.08rem; margin-bottom: 14px; }
+.pm-kb { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #00a950; color: #fff; font-size: 1rem; box-shadow: 0 0 0 4px rgba(0, 169, 80, .25); }
+.pm-acc-label { font-size: .82rem; color: #9fb4e8; font-weight: 600; margin-top: 10px; }
+.pm-acc-name { font-size: 1.25rem; font-weight: 800; }
+.pm-acc-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pm-acc-no { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.9rem; font-weight: 800; letter-spacing: 1px; color: #fff; }
+.pm-copy { font: inherit; font-size: .9rem; font-weight: 800; color: var(--pm-navy); background: #fde047; border: 0; border-radius: 99px; padding: 8px 16px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.pm-copy.ok { background: #86efac; }
+.pm-tips { list-style: none; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(255, 255, 255, .12); display: grid; gap: 6px; font-size: .88rem; color: #dbe5ff; }
+.pm-tips i { color: #86efac; margin-right: 6px; }
+
+/* ---------- ทีละขั้นตอน ---------- */
+.pm-v2 { max-width: 760px; margin: 0 auto; }
+.pm-steps { list-style: none; display: flex; justify-content: space-between; gap: 8px; margin: 0 0 22px; padding: 16px 20px; background: #fff; border-radius: 20px; box-shadow: 0 14px 34px rgba(11, 30, 63, .07); counter-reset: s; }
+.pm-steps li { flex: 1; display: flex; align-items: center; gap: 10px; font-weight: 700; color: #94a3b8; font-size: .95rem; position: relative; }
+.pm-steps li:not(:last-child)::after { content: ''; flex: 1; height: 3px; border-radius: 3px; background: #e2e8f5; margin-left: 4px; }
+.pm-steps li span { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #e2e8f5; color: #64748b; font-weight: 800; }
+.pm-steps li.on { color: var(--pm-navy); }
+.pm-steps li.on span { background: linear-gradient(135deg, #ff6b85, #e11d48); color: #fff; box-shadow: 0 6px 16px rgba(225, 29, 72, .35); }
+.pm-steps li.done { color: var(--pm-blue); }
+.pm-steps li.done span { background: var(--pm-royal); color: #fff; }
+.pm-steps li.done::after { background: var(--pm-royal); }
+.pm-step1 { padding: 22px; }
+.pm-bank-v2 { grid-template-columns: auto 1fr; align-items: center; padding: 30px; }
+.pm-big { width: 100%; margin-top: 20px; min-height: 58px; }
+.pm-nav-btns { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; }
+.pm-nav-btns .pm-submit { width: auto; flex: 1; margin-top: 0; }
+.pm-nav-btns .pm-next { flex: 1; }
+
+
+/* ---------- ส่งสำเร็จ / ปิดรับ ---------- */
+.pm-done { max-width: 620px; margin: 0 auto; text-align: center; padding: 40px 32px; }
+.pm-done-ic { font-size: 4rem; color: #22c55e; line-height: 1; }
+.pm-done h2 { margin: 14px 0 6px; font-size: 1.6rem; font-weight: 800; }
+.pm-ref { margin: 0; color: var(--pm-mute); }
+.pm-ref b { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--pm-blue); font-size: 1.3rem; letter-spacing: .5px; }
+.pm-ref-tip { margin: 4px 0 0; font-size: .85rem; color: var(--pm-mute); }
+.pm-sum { list-style: none; margin: 22px 0; padding: 16px 20px; border-radius: 18px; background: #f6f8fd; text-align: left; display: grid; gap: 8px; }
+.pm-sum li { display: flex; justify-content: space-between; gap: 14px; }
+.pm-sum span { color: var(--pm-mute); flex: none; }
+.pm-sum b { text-align: right; }
+.pm-done-txt { color: #334155; }
+.pm-done-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+
+/* ส่งไม่สำเร็จ */
+.pm-send-err { margin-top: 18px; padding: 12px 16px; border-radius: 14px; background: #fff1f2; border: 1px solid #fecdd3; color: #be123c; font-weight: 600; font-size: .92rem; }
+.pm-send-err a { color: #06a14b; font-weight: 800; margin-left: 4px; }
+.pm-submit:disabled, .pm-back:disabled { opacity: .65; cursor: wait; }
+
+/* เมนูแจ้งชำระเงินในแถบด้านบน */
+.nav-link.nav-pay i, .mobile-nav-link.nav-pay i { margin-right: 4px; }
+
+/* ---------- iPad ---------- */
+@media (max-width: 900px) {
+  .pm-bank-v2 { padding: 24px; gap: 22px; }
+  .pm-qr-box img { width: 200px; height: 200px; }
+  .pm-acc-no { font-size: 1.7rem; }
+}
+/* ---------- มือถือ ---------- */
+@media (max-width: 720px) {
+  .pm-card { padding: 20px 16px; border-radius: 22px; }
+  .pm-grid { grid-template-columns: 1fr; }
+  .pm-bank, .pm-bank-v2 { grid-template-columns: 1fr; padding: 22px 18px; gap: 18px; }
+  .pm-bank-info { text-align: center; }
+  .pm-bank-name, .pm-acc-row { justify-content: center; }
+  .pm-tips { text-align: left; }
+  .pm-acc-no { font-size: 1.6rem; }
+  .pm-qr-box img { width: 210px; height: 210px; }
+  .pm-steps { padding: 12px; }
+  .pm-steps li { flex-direction: column; text-align: center; font-size: .78rem; gap: 6px; }
+  .pm-steps li:not(:last-child)::after { display: none; }
+  .pm-step1 { padding: 14px; }
+  .pm-nav-btns { flex-direction: column-reverse; }
+  .pm-nav-btns .pm-submit, .pm-nav-btns .pm-next, .pm-nav-btns .pm-back { width: 100%; }
+  .pm-done { padding: 30px 18px; }
+}

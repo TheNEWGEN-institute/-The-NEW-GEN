@@ -121,6 +121,7 @@ function initAdminDashboard() {
   // คำถามที่พบบ่อย: ไม่ทับสิ่งที่กำลังแก้อยู่ (ยังไม่กดบันทึก)
   try { if (!_faqDirty) loadAdminFaq(); } catch (e) { console.warn('loadAdminFaq error:', e); }
   try { if (!_schedDirty) loadAdminSchedule(); } catch (e) { console.warn('loadAdminSchedule error:', e); }
+  try { if (typeof window.loadPaymentBadge === 'function') window.loadPaymentBadge(); } catch (e) { console.warn('loadPaymentBadge error:', e); }
   try {
     if (document.getElementById('tab-analytics')?.classList.contains('active')) loadAdminAnalytics();
   } catch (e) { console.warn('loadAdminAnalytics error:', e); }
@@ -314,6 +315,8 @@ function switchAdminTab(tabKey, btn) {
       if (!_schedDirty) loadAdminSchedule();
     } else if (tabKey === 'people') {
       loadAdminPeople();
+    } else if (tabKey === 'payments') {
+      if (typeof window.loadAdminPayments === 'function') window.loadAdminPayments();
     } else if (tabKey === 'system') {
       loadSecuritySettings();
     }

@@ -6422,6 +6422,7 @@ button {
 
 .admin-main-area {
   padding: 32px 36px;
+  min-width: 0; /* ตารางกว้างเลื่อนในกล่องของตัวเอง ไม่ดันทั้งหน้าให้กว้างเกินจอ (iPad/มือถือ) */
 }
 
 .admin-tab-pane {
@@ -6828,6 +6829,30 @@ button {
   }
   .admin-contact-editor-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* มือถือ: แถบบนสุดของหลังบ้านไม่ดันหน้ากว้างเกินจอ (ปุ่มด้านขวาเลื่อนซ้าย-ขวาได้) */
+@media (max-width: 720px) {
+  .admin-topbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+  .admin-topbar-right {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .admin-topbar-right::-webkit-scrollbar {
+    display: none;
+  }
+  .admin-topbar-right > * {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 }
 

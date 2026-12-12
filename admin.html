@@ -12,8 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261117-nav">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261212-pay">
   <link rel="stylesheet" href="assets/css/admin-stats.css?v=20261117-nav">
+  <link rel="stylesheet" href="assets/css/admin-payments.css?v=20261212-pay">
 </head>
 <body class="page-admin-body">
 
@@ -87,6 +88,10 @@
         </button>
         <button type="button" class="admin-nav-item" onclick="switchAdminTab('analytics', this)" id="navTabAnalytics">
           <i class="fa-solid fa-chart-column" style="color: #2a78d6;"></i> 2.1 สรุปสถิติการสมัคร &amp; รายได้
+        </button>
+        <button type="button" class="admin-nav-item" onclick="switchAdminTab('payments', this)" id="navTabPayments">
+          <i class="fa-solid fa-wallet" style="color: #e11d48;"></i> 2.2 แจ้งชำระเงิน
+          <span class="badge" id="navPayCountBadge" style="display: none; margin-left: auto; font-size: 0.72rem; background: #e11d48; color: #fff; border-radius: 99px; padding: 2px 7px; font-weight: 700;">0</span>
         </button>
         <button type="button" class="admin-nav-item" onclick="switchAdminTab('home', this)">
           <i class="fa-solid fa-house"></i> 3. จัดการหน้าแรก &amp; แคมเปญ/ฟอร์ม
@@ -561,6 +566,21 @@
             </table>
           </div>
         </div>
+      </section>
+
+      <!-- ================= 2.2 PAYMENTS TAB (แจ้งชำระเงิน) — assets/js/admin-payments.js ================= -->
+      <section id="tab-payments" class="admin-tab-pane">
+        <div class="admin-pane-header">
+          <div>
+            <h2><i class="fa-solid fa-wallet" style="color: #e11d48;"></i> แจ้งชำระเงิน</h2>
+            <p>ตรวจสลิปที่ผู้ปกครองส่งจากหน้า <a href="payment.html" target="_blank" rel="noopener" style="font-weight: 700;">แจ้งชำระเงิน <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i></a> แล้วกดยืนยัน / ไม่ผ่าน · ตั้งค่าบัญชี QR รายการคอร์ส งวด และช่องบังคับกรอกได้ที่แท็บ "ตั้งค่า"</p>
+          </div>
+          <div class="pa-head-btns">
+            <button type="button" class="btn-secondary" onclick="loadAdminPayments(true)"><i class="fa-solid fa-rotate"></i> โหลดใหม่</button>
+            <button type="button" class="btn-secondary" onclick="exportPaymentsCsv()"><i class="fa-solid fa-file-excel" style="color: #16a34a;"></i> ส่งออก CSV</button>
+          </div>
+        </div>
+        <div id="payAdminRoot"></div>
       </section>
 
       <!-- ================= 3. HOME TAB (คำพูดหน้าแรก & ตำแหน่งติวเตอร์) ================= -->
@@ -3491,8 +3511,9 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-  <script src="assets/js/courses-data.js?v=20261117-nav"></script>
+  <script src="assets/js/courses-data.js?v=20261212-pay"></script>
   <script src="assets/js/admin-stats.js?v=20261117-nav"></script>
-  <script src="assets/js/admin.js?v=20261117-nav"></script>
+  <script src="assets/js/admin.js?v=20261212-pay"></script>
+  <script src="assets/js/admin-payments.js?v=20261212-pay"></script>
 </body>
 </html>
