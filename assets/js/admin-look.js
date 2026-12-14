@@ -181,6 +181,7 @@
     const dt = t => (t ? new Date(t).toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '');
     sec.innerHTML = `
       <div class="admin-pane-header adm-hello"><div><h2>สวัสดีครับ แอดมิน 👋</h2><p>${esc(dateTh)} · สรุปงานที่ต้องดูวันนี้</p></div></div>
+      <div id="admStorageAlert" class="adm-storage-alert"></div>
       <div class="adm-kpis">
         ${card('payments', 'fa-wallet', 'pink', pay, 'สลิปรอตรวจ', pay ? 'กดเพื่อตรวจสลิป' : 'ไม่มีค้างตรวจ')}
         ${card('enrollments', 'fa-user-plus', 'blue', newToday, 'สมัครใหม่วันนี้', `ทั้งหมด ${active.length} รายการ`)}
@@ -207,6 +208,7 @@
           </div>
         </div>
       </div>`;
+    if (window.NewGenSlipStorage) window.NewGenSlipStorage.alert($('admStorageAlert'));
   }
 
   /* ---------- เหตุการณ์ ---------- */

@@ -100,6 +100,7 @@
       <div class="admin-enroll-subtabs pa-subtabs">
         <button type="button" class="admin-subtab-btn active" data-pa-sub="list"><i class="fa-solid fa-receipt"></i> รายการแจ้งชำระ</button>
         <button type="button" class="admin-subtab-btn" data-pa-sub="settings"><i class="fa-solid fa-gear"></i> ตั้งค่าหน้าแจ้งชำระ</button>
+        <button type="button" class="admin-subtab-btn" data-pa-sub="storage"><i class="fa-solid fa-hard-drive"></i> พื้นที่ & ล้างสลิป</button>
       </div>
       <div id="paSubList">
         <div class="pa-stats" id="paStats"></div>
@@ -120,7 +121,8 @@
         <div class="pa-result-bar" id="paResultBar"></div>
         <div id="paList"></div>
       </div>
-      <div id="paSubSettings" hidden></div>`;
+      <div id="paSubSettings" hidden></div>
+      <div id="paSubStorage" hidden></div>`;
     shellReady = true;
     renderFilterOptions();
     return true;
@@ -131,7 +133,9 @@
     document.querySelectorAll('[data-pa-sub]').forEach(b => b.classList.toggle('active', b.dataset.paSub === s));
     $('paSubList').hidden = s !== 'list';
     $('paSubSettings').hidden = s !== 'settings';
+    $('paSubStorage').hidden = s !== 'storage';
     if (s === 'settings') { if (!dirty || !draft) draft = makeDraft(); renderSettings(); }
+    if (s === 'storage' && window.NewGenSlipStorage) window.NewGenSlipStorage.open($('paSubStorage'));
   }
 
   function renderFilterOptions() {
@@ -235,7 +239,7 @@
       <tbody>${list.map(r => {
         const x = d(r);
         return `<tr class="pa-tr pa-tr-${esc(r.status)}" data-open="${esc(r.id)}">
-          <td data-l="แจ้งเมื่อ"><div class="pa-when">${esc(thDateTime(r.created_at))}</div><div class="pa-ref">${esc(r.id)}${x.duplicateOf ? ' <span class="pa-dup" title="สลิปเดียวกับ ' + esc(x.duplicateOf) + '"><i class="fa-solid fa-clone"></i> สลิปซ้ำ</span>' : ''}</div></td>
+          <td data-l="แจ้งเมื่อ"><div class="pa-when">${esc(thDateTime(r.created_at))}</div><div class="pa-ref">${esc(r.id)}${x.duplicateOf ? ' <span class="pa-dup" title="สลิปเดียวกับ ' + esc(x.duplicateOf) + '"><i class="fa-solid fa-clone"></i> สลิปซ้ำ</span>' : ''}${!r.slip && x.slipRemovedAt ? ' <span class="pa-gone" title="ล้างสลิปเก่าแล้ว ข้อมูลรายการยังอยู่"><i class="fa-solid fa-box-archive"></i> ลบรูปแล้ว</span>' : ''}</div></td>
           <td data-l="นักเรียน"><div class="pa-name">${esc(x.studentName)}${x.nickname ? ` <span>(${esc(x.nickname)})</span>` : ''}</div><div class="pa-sub">${[x.grade, x.school].filter(Boolean).map(esc).join(' · ')}</div>${x.phone ? `<div class="pa-sub"><i class="fa-solid fa-phone"></i> ${esc(x.phone)}</div>` : ''}</td>
           <td data-l="คอร์ส / งวด"><div>${isBundle(x.course) ? '<span class="pa-pack">แพ็ค</span> ' + esc(x.course.slice(BUNDLE_PREFIX.length)) : esc(x.course || '-')}</div><div class="pa-sub">${esc(x.installment || '')}</div></td>
           <td data-l="ยอดเงิน" class="pa-r pa-amt">${x.amount ? esc(num(x.amount) > 0 ? baht(num(x.amount)) : x.amount) + ' ฿' : '-'}</td>
@@ -328,6 +332,10 @@
 
     // สลิป: ลิงก์ชั่วคราว 1 ชม. (แอดมินเท่านั้น)
     const slipBox = $('paSlip');
+    if (!r.slip && x.slipRemovedAt) {
+      slipBox.innerHTML = `<div class="pa-slip-load pa-slip-gone"><i class="fa-solid fa-box-archive"></i> ลบรูปสลิปแล้ว<br><small>ล้างสลิปเก่าเมื่อ ${esc(thDateTime(x.slipRemovedAt))}<br>ข้อมูลรายการยังอยู่ครบ</small></div>`;
+      return;
+    }
     let url = '';
     if (SLIP_RE.test(r.slip || '') && db()) url = await db().getStudentImageUrl(r.slip);
     if (openId !== id || !slipBox.isConnected) return;
@@ -686,4 +694,10 @@
   };
   window.loadPaymentBadge = loadPaymentBadge;
   window.exportPaymentsCsv = exportCsv;
+  // ให้ส่วน "พื้นที่ & ล้างสลิป" (admin-slip-storage.js) ใช้ข้อมูลรายการ/เปิดแท็บย่อยได้
+  window.NewGenPayments = {
+    rows: () => rows,
+    reload: () => loadRows(),
+    openStorage: () => { if (shell()) { if (!rows) loadRows(); switchSub('storage'); } }
+  };
 })();
