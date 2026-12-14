@@ -118,7 +118,8 @@
     // ย้ายปุ่มออกมาพักก่อน (กันหายตอนล้าง)
     const park = document.createDocumentFragment();
     Object.values(buttons).forEach(b => park.appendChild(b));
-    const search = `<label class="adm-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="admSearch" placeholder="ค้นหาเมนู เช่น สลิป, ตาราง" autocomplete="off"></label>`;
+    // ฟอร์มค้นหาแยกของตัวเอง → Chrome ไม่มองว่าเป็นช่องอีเมลล็อกอิน (เคยเติมอีเมลแอดมินให้เอง)
+    const search = `<form class="adm-search" role="search" autocomplete="off" onsubmit="return false"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="admSearch" name="adm-menu-q" placeholder="ค้นหาเมนู เช่น สลิป, ตาราง" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ค้นหาเมนู" data-lpignore="true" data-1p-ignore></form>`;
     nav.innerHTML = search + GROUPS.map(([k, t, ic]) => {
       const isOpen = k === 'overview' || open[k] !== false;
       return `<div class="adm-group ${isOpen ? 'open' : ''} ${k === 'overview' ? 'adm-solo' : ''}" data-group="${k}">
@@ -227,8 +228,16 @@
     if (t.classList.contains('admin-nav-item')) closeDrawer(); // เลือกเมนูบนมือถือ → ปิดเมนู
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+  // กันเบราว์เซอร์เติมอีเมลลงช่องค้นหาเอง: ถ้ามีค่าโผล่มาโดยไม่ได้พิมพ์/วาง → ล้างทิ้ง
+  let searchTyped = false;
+  const isAutoFill = el => !searchTyped && /@/.test(el.value);
+  document.addEventListener('keydown', e => { if (e.target.id === 'admSearch') searchTyped = true; }, true);
+  document.addEventListener('paste', e => { if (e.target.id === 'admSearch') searchTyped = true; }, true);
+  const wipeAutoFill = () => { const el = $('admSearch'); if (el && el.value && isAutoFill(el)) el.value = ''; };
+  [300, 1000, 2500].forEach(ms => setTimeout(wipeAutoFill, ms));
   document.addEventListener('input', e => {
     if (e.target.id !== 'admSearch') return;
+    if (isAutoFill(e.target)) { e.target.value = ''; }
     const q = e.target.value.trim().toLowerCase();
     const nav = document.querySelector('.adm-nav');
     nav.classList.toggle('is-search', !!q);

@@ -2934,16 +2934,20 @@
         <div class="cleanup-backup-note">
           <i class="fa-solid fa-file-arrow-down"></i> เมื่อกดยืนยัน ระบบจะดาวน์โหลดไฟล์สำรองของรายการเหล่านี้ให้อัตโนมัติก่อนลบ
         </div>
-        <div class="form-row-2col">
+        <!-- อยู่ในฟอร์มของตัวเอง + มีช่องอีเมลซ่อน: กัน Chrome เอาอีเมลไปเติมในช่องค้นหาเมนู -->
+        <form id="cleanupConfirmForm" autocomplete="on" onsubmit="event.preventDefault()" style="display:block;flex:none;overflow:visible;position:relative;">
+          <input type="email" id="cleanupConfirmUser" name="username" autocomplete="username" tabindex="-1" aria-hidden="true" style="position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;">
+          <div class="form-row-2col">
           <div class="form-group-luxury">
             <label>พิมพ์คำว่า <b style="color: #b91c1c;">ลบ</b> เพื่อยืนยัน</label>
             <input type="text" id="cleanupConfirmWord" autocomplete="off" placeholder="ลบ">
           </div>
           <div class="form-group-luxury">
             <label>รหัสผ่านแอดมิน (ยืนยันตัวตนอีกครั้ง)</label>
-            <input type="password" id="cleanupConfirmPassword" autocomplete="current-password" placeholder="••••••••••">
+            <input type="password" id="cleanupConfirmPassword" name="password" autocomplete="current-password" placeholder="••••••••••">
           </div>
-        </div>
+          </div>
+        </form>
       </div>
       <div class="admin-modal-footer">
         <button type="button" class="btn-secondary" onclick="closeModal('modalCleanupConfirm')">ยกเลิก</button>
@@ -3444,6 +3448,6 @@
   <script src="assets/js/admin.js?v=20261212-pay2"></script>
   <script src="assets/js/admin-payments.js?v=20261214-ss1"></script>
   <script src="assets/js/admin-slip-storage.js?v=20261214-ss1"></script>
-  <script src="assets/js/admin-look.js?v=20261214-ss1"></script>
+  <script src="assets/js/admin-look.js?v=20261214-af1"></script>
 </body>
 </html>
